@@ -81,3 +81,21 @@ config is ConfigurationProperties for kafka parameters from yml
     return new DefaultKafkaConsumerFactory<>(value);
   }
 ```
+
+ex yml kafka config:
+
+kafka: 
+  auto-commit-interval-ms: 500
+  auto-offset-reset: earliest
+  bootstrap-servers: 127.0.0.1:9092
+  enable-auto-commit: true
+  session-timeout-ms: 60000
+  output-topic: outputTopic
+  concurrency: 1
+  max-poll-records: 100
+  max-poll-interval: 3000000
+  acks: all
+  retries: 0
+  linger-ms: 1
+  batch-size: 16384
+  buffer-memory: 33554432
