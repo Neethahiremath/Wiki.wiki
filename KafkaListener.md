@@ -42,7 +42,7 @@ public class Consumer {
 ```
 
 
-configure the kafka listner and consumer 
+configure the kafka listner and consumer,
 config is ConfigurationProperties for kafka parameters from yml
 
 ```
