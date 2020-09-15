@@ -1,0 +1,36 @@
+refer 
+https://www.callicoder.com/java-8-completablefuture-tutorial/
+
+ex for runAsync 
+
+```
+    ExecutorService executorService =  Executors.newWorkStealingPool(130);
+
+      Set<String> values = Stream.of("12","13","14").collect(Collectors.toSet());
+      Set<String> eachVal = Stream.of("1","2","3").collect(Collectors.toSet());
+      List<java.util.concurrent.CompletableFuture<Void>> taskList = new ArrayList<>();
+      values.forEach(
+              val -> {
+                  java.util.concurrent.CompletableFuture<Void> submittedTask =
+                          java.util.concurrent.CompletableFuture.runAsync(
+                                  () -> {
+                                      eachVal.forEach(in->{
+                                          System.out.print(in +" "+ val);
+                                      });
+
+                                  },
+                                  executorService)
+                                  .exceptionally(
+                                          (ex) -> {
+                                              log.error(
+                                                      "Error while processing the processEventFromFlag for node {}",
+                                                      val,
+                                                      ex);
+                                              return null;
+                                          });
+                  taskList.add(submittedTask);
+              });
+ 
+      java.util.concurrent.CompletableFuture.allOf(taskList.toArray(new java.util.concurrent.CompletableFuture[taskList.size()])).join();
+
+```
