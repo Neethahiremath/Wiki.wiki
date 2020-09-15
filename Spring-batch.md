@@ -5,9 +5,9 @@ https://www.journaldev.com/17157/spring-batch-example
 
 Steps to create a spring batch project:
 
-create a reader implements ItemReader
+**create a reader implements ItemReader**
 
-
+```
 @Service
 @Slf4j
 @StepScope
@@ -19,7 +19,7 @@ public class Reader implements ItemReader<List<Entity>>{
         return new ArrayList<>();
 	}
 }
-
+```
 create a writer 
 
 
