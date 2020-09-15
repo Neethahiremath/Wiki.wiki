@@ -2,6 +2,7 @@ Steps to create a spring batch project:
 
 create a reader implements ItemReader
 
+
 @Service
 @Slf4j
 @StepScope
@@ -14,6 +15,7 @@ public class Reader implements ItemReader<List<Entity>>{
 	}
 
 create a writer 
+
 
 @Service
 @Slf4j
@@ -42,22 +44,22 @@ public class BatchJobListener implements JobExecutionListener {
 	
 	@Override
 	public void beforeJob(JobExecution jobExecution) {
-		log.info("BatchFeed job start time {} " ,jobExecution.getStartTime());
+		log.info("Batch job start time {} " ,jobExecution.getStartTime());
 	}
 
 	@Override
 	public void afterJob(JobExecution jobExecution) {
-		log.info("BatchFeed job end time {} " ,jobExecution.getEndTime());
+		log.info("Batch job end time {} " ,jobExecution.getEndTime());
 	}
 }
 
 
 configure the steps and job:
 
-@Bean(name = "BatchFeed")
+@Bean(name = "BatchJob")
 	public Job BatchJob() {
 		return jobBuilderFactory
-				.get("BatchFeed")
+				.get("BatchJob")
 				.start(step1())
 				.listener(BatchJobListener)
 				.build();
@@ -93,7 +95,7 @@ configure the steps and job:
 
 public static void main(String[] args) throws JobExecutionAlreadyRunningException, JobRestartException,
 	 JobParametersInvalidException {
-		applicationContext = SpringApplication.run(AvailabilityBatchFeedApplication.class, args);
+		applicationContext = SpringApplication.run(Application.class, args);
 		log.info("configurations are loaded ");
 		try {
 		job(JOB_NAME);
@@ -101,7 +103,7 @@ public static void main(String[] args) throws JobExecutionAlreadyRunningExceptio
 			log.info("Job completed,{}, {}",ex.getMessage(),ex);
 			
 		}
-		log.info("Shutting down the batch-feed Job");
+		log.info("Shutting down the batch Job");
 		applicationContext.close();
 	}
 
@@ -110,7 +112,7 @@ public static void main(String[] args) throws JobExecutionAlreadyRunningExceptio
 		JobLauncher jobLauncher = (JobLauncher) applicationContext.getBean("jobLauncher");
 		Job job = (Job) applicationContext.getBean(jobName);
 		JobExecution jobExecution = jobLauncher.run(job, new JobParametersBuilder().addLong("JobTime",System.currentTimeMillis()).toJobParameters());
-		log.info("BatchFeed ran with jobName {} . Execution status {}", jobName,
+		log.info("Batch job with jobName {} . Execution status {}", jobName,
 				jobExecution.getExitStatus().getExitDescription());
 		return jobExecution;
 		
