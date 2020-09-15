@@ -34,3 +34,13 @@ ex for runAsync
       java.util.concurrent.CompletableFuture.allOf(taskList.toArray(new java.util.concurrent.CompletableFuture[taskList.size()])).join();
 
 ```
+
+bean of executorService can also be created 
+
+```
+ @Bean
+    public ExecutorService executorService() {
+        executorService = Executors.newWorkStealingPool(130);
+        return executorService;
+    }
+```
