@@ -49,10 +49,6 @@ public class Processor implements ItemProcessor<List<Entity>, List<Response>> {
 
 }
 
-	@Bean
-	public Processor processor() {
-		return new Processor();
-	} 
 
 ```
 set up listeners for reader, writer, step and job execution:
