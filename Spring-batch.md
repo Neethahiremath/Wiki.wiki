@@ -1,3 +1,7 @@
+refer:
+
+https://spring.io/guides/gs/batch-processing/
+
 Steps to create a spring batch project:
 
 create a reader implements ItemReader
