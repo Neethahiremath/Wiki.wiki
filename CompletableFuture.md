@@ -45,6 +45,8 @@ bean of executorService can also be created
     }
 ```
 
+ex for supplyAsync 
+
 ```
  Set<String> values = Stream.of("12", "13", "14").collect(Collectors.toSet());
     Set<String> eachVal = Stream.of("1", "2", "3").collect(Collectors.toSet());
