@@ -18,6 +18,7 @@ public class Reader implements ItemReader<List<Entity>>{
 		log.debug("in reader");	
         return new ArrayList<>();
 	}
+}
 
 create a writer 
 
@@ -31,9 +32,20 @@ public class Writer implements ItemWriter<List<Response>> {
 	public void write(List<Entity> entity) throws Exception {
 	// code where to write
 	}
-	
+}
 
 write a processor service and create a instance of it (Bean)
+
+
+@Service
+@Slf4j
+public class Processor implements ItemProcessor<List<Entity>, List<Response>> {
+
+    @Override
+    public List<Response> process(List<Entity> entity) {
+     }
+
+}
 
 	@Bean
 	public Processor processor() {
