@@ -1,6 +1,6 @@
-set up the JDBC template in spring boot project:
+**set up the JDBC template in spring boot project:**
 
-create a bean NamedParameterJdbcTemplate and assign a data source 
+**create a bean NamedParameterJdbcTemplate and assign a data source **
 
  @Bean
     public NamedParameterJdbcTemplate namedParameterJdbcTemplate() {
@@ -17,7 +17,7 @@ public interface Dao {
 }
 
 
-create a component with DaoImpl 
+**create a component with DaoImpl **
 
 
 @Component
@@ -47,12 +47,13 @@ public class DaoImpl implements Dao {
 
 }
 
-create a EntityRowMapper 
+**create a EntityRowMapper **
 
 public class EntityRowMapper implements RowMapper<Entity> {
     @Override
     public Entity mapRow(ResultSet resultSet, int i) throws SQLException {
 
         return Entity.builder()
+              .Id(resultSet.getString("id"))
                   .build();
     }
