@@ -1,3 +1,9 @@
+refer links:
+
+https://www.baeldung.com/spring-kafka
+
+https://docs.spring.io/spring-kafka/reference/html/
+
 create a class to listen to topic 
 
 ```
@@ -34,3 +40,42 @@ public class Consumer {
     }
   }
 ```
+
+
+configure the kafka listner and consumer 
+config is ConfigurationProperties for kafka parameters from yml
+
+ @Bean
+  public KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>>
+      kafkaListenerContainerFactory() {
+    ConcurrentKafkaListenerContainerFactory<String, String> factory =
+        new ConcurrentKafkaListenerContainerFactory<>();
+    factory.setConsumerFactory(consumerFactory());
+    factory.setConcurrency(config.getConcurrency());
+    factory.getContainerProperties().setPollTimeout(config.getMaxPollInterval());
+    return factory;
+  }
+
+ @Bean
+  public ConsumerFactory<String, String> consumerFactory() {
+    Map<String, Object> value = new HashMap<>();
+    value.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, config.getBootstrapServers());
+    value.put(ConsumerConfig.GROUP_ID_CONFIG, config.getGroupId());
+    value.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+    value.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+    value.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, config.getAutoOffsetReset());
+    value.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, config.getEnableAutoCommit());
+    value.put(ConsumerConfig.CLIENT_ID_CONFIG, clientId);
+    value.put(
+        ConsumerConfig.AUTO_COMMIT_INTERVAL_MS_CONFIG, config.getAutoCommitIntervalMs());
+    value.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, config.getSessionTimeoutMs());
+    value.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, config.getMaxPollRecords());
+    value.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, config.getMaxPollInterval());
+
+		/*
+		 * value.put( ConsumerConfig.INTERCEPTOR_CLASSES_CONFIG,
+		 * "io.confluent.monitoring.clients.interceptor.MonitoringConsumerInterceptor");
+		 */
+
+    return new DefaultKafkaConsumerFactory<>(value);
+  }
