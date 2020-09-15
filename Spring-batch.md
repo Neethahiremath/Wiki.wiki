@@ -22,7 +22,7 @@ public class Reader implements ItemReader<List<Entity>>{
 ```
 create a writer 
 
-
+```
 @Service
 @Slf4j
 @StepScope
@@ -33,10 +33,11 @@ public class Writer implements ItemWriter<List<Response>> {
 	// code where to write
 	}
 }
+```
 
 write a processor service and create a instance of it (Bean)
 
-
+```
 @Service
 @Slf4j
 public class Processor implements ItemProcessor<List<Entity>, List<Response>> {
@@ -52,9 +53,11 @@ public class Processor implements ItemProcessor<List<Entity>, List<Response>> {
 		return new Processor();
 	} 
 
+```
 set up listeners for reader, writer, step and job execution:
 ex: 
 
+```
 @Service
 @Slf4j
 public class BatchJobListener implements JobExecutionListener {
@@ -69,10 +72,11 @@ public class BatchJobListener implements JobExecutionListener {
 		log.info("Batch job end time {} " ,jobExecution.getEndTime());
 	}
 }
-
+```
 
 configure the steps and job:
 
+```
 @Bean(name = "BatchJob")
 	public Job BatchJob() {
 		return jobBuilderFactory
@@ -106,10 +110,11 @@ configure the steps and job:
 		return taskExecutor;
 	}
 	
+```
 
 @EnableBatchProcessing in application and launch the job 
 
-
+```
 public static void main(String[] args) throws JobExecutionAlreadyRunningException, JobRestartException,
 	 JobParametersInvalidException {
 		applicationContext = SpringApplication.run(Application.class, args);
@@ -134,4 +139,4 @@ public static void main(String[] args) throws JobExecutionAlreadyRunningExceptio
 		return jobExecution;
 		
 	}
-
+```
