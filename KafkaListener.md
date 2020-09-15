@@ -84,6 +84,7 @@ config is ConfigurationProperties for kafka parameters from yml
 
 ex yml kafka config:
 
+```
 kafka: 
   auto-commit-interval-ms: 500
   auto-offset-reset: earliest
@@ -99,3 +100,4 @@ kafka:
   linger-ms: 1
   batch-size: 16384
   buffer-memory: 33554432
+```
