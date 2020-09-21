@@ -19,10 +19,13 @@ public class YamlPropertySourceFactory extends DefaultPropertySourceFactory {
 
 and use it with Configuration
 
-@PropertySource(value = "file:${credentialsPath}", factory = YamlPropertySourceFactory.class)
+@PropertySource(value = "file:${Path}", factory = YamlPropertySourceFactory.class)
 @Configuration
 @ConfigurationProperties("read")
 ```
+yml:
+
+Path: /x/y/z
 
 we can use YamlPropertiesFactoryBean to read yml files to Property and create PropertySource
 
