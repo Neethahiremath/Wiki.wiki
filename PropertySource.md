@@ -2,7 +2,7 @@ refer https://www.baeldung.com/spring-yaml-propertysource
 
 use YamlPropertySourceFactory to custom the file reads 
 
-use YamlPropertySourceLoader for reading file and loading to PropertySource
+use YamlPropertySourceLoader for reading file and loading to PropertySource 
 
 ```
 @Configuration
@@ -24,7 +24,7 @@ and use it with Configuration
 @ConfigurationProperties("read")
 ```
 
-we can use YamlPropertiesFactoryBean to read yml files to PropertySource
+we can use YamlPropertiesFactoryBean to read yml files to Property and create PropertySource
 
 ```
 @PropertySource(factory = YamlPropertySourceFactory.class, value = "classpath: config/${file.config}.yml")
