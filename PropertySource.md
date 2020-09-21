@@ -1,8 +1,10 @@
 refer https://www.baeldung.com/spring-yaml-propertysource
 
 use YamlPropertySourceFactory to custom the file reads 
-ex:
 
+use YamlPropertySourceLoader for reading file and loading to PropertySource
+
+```
 @Configuration
 @Component
 public class YamlPropertySourceFactory extends DefaultPropertySourceFactory {
@@ -20,3 +22,21 @@ and use it with Configuration
 @PropertySource(value = "file:${credentialsPath}", factory = YamlPropertySourceFactory.class)
 @Configuration
 @ConfigurationProperties("read")
+```
+
+we can use YamlPropertiesFactoryBean to read yml files to PropertySource
+
+```
+@PropertySource(factory = YamlPropertySourceFactory.class, value = "classpath: config/${file.config}.yml")
+
+
+@Override
+	public PropertySource<?> createPropertySource(@Nullable String name, EncodedResource resource) throws IOException
+	{
+		YamlPropertiesFactoryBean factory = new YamlPropertiesFactoryBean();
+		factory.setResources(resource.getResource());
+		factory.afterPropertiesSet();
+		String sourceName = name != null ? name : resource.getResource().getFilename();
+		return new PropertiesPropertySource(sourceName, factory.getObject());
+	}
+```
