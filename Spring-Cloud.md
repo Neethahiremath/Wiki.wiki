@@ -15,15 +15,16 @@ zipkin:
 https://www.tutorialspoint.com/spring_boot/spring_boot_tracing_micro_service_logs.htm
 
 zuul api:
-
+https://dzone.com/articles/microservices-communication-zuul-api-gateway-1
 hystrix:
 
 spring cloud bus:
+https://www.baeldung.com/spring-cloud-bus
 
-dev tools:
 
+FeignClient:
+https://dzone.com/articles/microservices-communication-feign-as-rest-client
 
-FeignClient
-Using RabbitMQ(Need Erlang for installing RabbitMQ)
-
+hystrix:
+https://www.javatpoint.com/fault-tolerance-with-hystrix
  
