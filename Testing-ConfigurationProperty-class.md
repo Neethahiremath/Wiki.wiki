@@ -40,11 +40,11 @@ kafka:
 @EnableConfigurationProperties(value = KafkaConfig.class)
 public class KafkaBaseConfigTest {
 
-  @Autowired private KafkaBaseConfig kafkaConfig;
+  @Autowired private KafkaConfig kafkaConfig;
 
   @Test
   void whenUsingSpringDefaultSizeConversion_thenDataSizeObjectIsSet() {
-    assertEquals(60000, kafkaBaseConfig.getSessionTimeoutMs());
+    assertEquals(60000, kafkaConfig.getSessionTimeoutMs());
   }
 }
 ```
