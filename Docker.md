@@ -11,6 +11,20 @@ cqlsh IP -u username
 
 docker run -h 0.0.0.0 -p 2181:2181 -p 3030:3030 -p 8081-8083:8081-8083 -p 9092:9092 -p 9581-9585:9581-9585  landoop/fast-data-dev:cp3.3.0
 
+docker confluent:
+
+refer:
+https://docs.confluent.io/current/quickstart/ce-docker-quickstart.html?utm_medium=sem&utm_source=google&utm_campaign=ch.sem_br.brand_tp.prs_tgt.confluent-brand_mt.mbm_rgn.namer_lng.eng_dv.all&utm_term=%2Bconfluent%20%2Bdocker&creative=&device=c&placement=&gclid=EAIaIQobChMIrKv86oyg7AIVD4zICh1r3Q52EAAYASAAEgKMEvD_BwE
+
+Step 1: Download and Start Confluent Platform Using Docker
+Clone the confluentinc/cp-all-in-one GitHub repository.
+cd cp-all-in-one
+git checkout 6.0.0-post
+cd cp-all-in-one
+docker-compose up -d
+docker-compose ps
+Navigate to the Control Center web interface at http://localhost:9021.
+
 **Docker opscenter:**
 
 docker run -e DS_LICENSE=accept -d -p 8888:8888 --name my-opscenter datastax/dse-opscenter
