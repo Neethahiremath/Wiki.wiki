@@ -28,11 +28,6 @@ we could use spring admin but it is less popular and has its own limitations.
 
 
 
-
-
-
-
-
 in pom add the 
 
 ```
@@ -78,3 +73,10 @@ management:
         enabled: true
 
 ```
+
+
+Monitoring an application's health and metrics helps us manage it better, notice unoptimized behavior, and better understand its performance. This especially holds true when we're developing a system with many microservices, where monitoring each service can prove to be crucial when it comes to maintaining our system.
+
+Based on this information, we can draw conclusions and decide which microservice needs to scale if further performance improvements can't be achieved with the current setup.
+
+In this article, we used Micrometer to reformat the metrics data provided by Spring Boot Actuator and expose it in a new endpoint. This data was then regularly pulled and stored by Prometheus, which is a time-series database. Ultimately, we've used Grafana to visualize this information with a user-friendly dashboard.
