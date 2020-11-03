@@ -29,7 +29,7 @@ now to avoid the restart of the application, we should have code changes in appl
 
 we use ReloadablePropertySource for this along with PeriodicReloadingTrigger
 
-
+refer this https://github.com/Neethahiremath/dynamicpropertyloader for loading the value dynamically and assign to the attributes.
 
 
 
