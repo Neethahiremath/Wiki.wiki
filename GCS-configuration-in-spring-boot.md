@@ -1,5 +1,6 @@
 add the gcs configurations in yml file 
 
+```
 gcs:
    bucket:
       projectId: projectId
@@ -9,6 +10,7 @@ gcs:
       fileName: file name
       feedFileHeader: "A|B|C|D"
       filetype:filetype
+```
 
 read the properties as class 
 
