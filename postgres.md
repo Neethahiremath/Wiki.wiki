@@ -37,7 +37,7 @@ you can also mention profile based
 spring:
   profiles: dev
   datasource:
-    url: jdbc:postgresql://URL:5432/omniavailability
+    url: jdbc:postgresql://URL:5432/database
     username: username
 
 ```
