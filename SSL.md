@@ -87,6 +87,8 @@ kafka:
 
 for cassandra :
 
+non ssl port will be 9042 and with ssl port will be diff, u can use that port 
+
 files can be placed in application or in vault 
 if you place in vault, u need to place it base64 encoded string and read that string from vault path.
 convert that encoded string back to jks.file
@@ -159,7 +161,7 @@ private static void decodeBase64(String string) {
 			fileReadable = file.canRead();
 			log.info("Cassandra Json config file readable {} from file system {}", fileReadable,file);
 		} catch (FileNotFoundException ex) {
-			log.info("File doesNot exists in /app/config {},exception:", file, ex);
+			log.info("File doesNot exists:", file, ex);
 		}
 		if (fileReadable && file!= null) {
 			return DseDriverConfigLoader.fromFile(file);
@@ -171,3 +173,69 @@ private static void decodeBase64(String string) {
 ```
 
 filepath is where u have cassandra json file 
+
+
+sample cassandra.json can be 
+//use port with ssl or without ssl
+
+```
+
+{
+	"datastax-java-driver": {
+		"basic": {
+			"contact-points": [
+				"localhost:9042"
+			],
+			"session-keyspace": "keyspace",
+			"request": {
+				"timeout": "5 seconds",
+				"consistency": "LOCAL_QUORUM",
+				"page-size": 5000
+			},
+			"load-balancing-policy": {
+				"local-datacenter": "Cassandra"
+			}
+		},
+		"advanced": {
+			"auth-provider": {
+				"class": "DsePlainTextAuthProvider",
+				"username": "username",
+				"password": "******"
+			},
+			"ssl-engine-factory": {
+				"class": "DefaultSslEngineFactory",
+				"hostname-validation": true,
+				"truststore-path": "/app/cassandra/ssl/truststore.jks",
+				"truststore-password": "******"
+			},
+			"connection": {
+        "init-query-timeout": "60 seconds",
+        "set-keyspace-timeout": "60 seconds",
+				"max-requests-per-connection": 1024,
+				"pool": {
+					"local": {
+						"size": 4
+					},
+					"remote": {
+						"size": 1
+					}
+				}
+			},
+			"control-connection": {
+        "timeout": "60 seconds"
+			},
+			"continuous-paging": {
+				"timeout": {
+          "first-page": "60 seconds",
+          "other-pages": "30 seconds"
+				}
+      },
+      "speculative-execution-policy": {
+        "class": "ConstantSpeculativeExecutionPolicy",
+        "max-executions": 2,
+        "delay": "1000 milliseconds"
+			}
+		}
+	}
+}
+```
