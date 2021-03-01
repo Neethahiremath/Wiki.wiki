@@ -147,3 +147,27 @@ private static void decodeBase64(String string) {
 
 ```
 
+```
+
+
+@Bean
+	public DriverConfigLoader driverConfigLoader() {
+		File file = null;
+		boolean fileReadable = true;
+		try {
+			file = ResourceUtils.getFile(filePath);
+			fileReadable = file.canRead();
+			log.info("Cassandra Json config file readable {} from file system {}", fileReadable,file);
+		} catch (FileNotFoundException ex) {
+			log.info("File doesNot exists in /app/config {},exception:", file, ex);
+		}
+		if (fileReadable && file!= null) {
+			return DseDriverConfigLoader.fromFile(file);
+		} else {
+			return DseDriverConfigLoader.fromClasspath(filePath);
+		}
+	}
+
+```
+
+filepath is where u have cassandra json file 
