@@ -83,3 +83,67 @@ kafka:
         ssl-truststore-password: ****
 
 ```
+
+
+for cassandra :
+
+files can be placed in application or in vault 
+if you place in vault, u need to place it base64 encoded string and read that string from vault path.
+convert that encoded string back to jks.file
+
+
+while creating session use ssl and in json files you can add the ssl engine factory 
+
+
+```
+
+
+@Bean(name = "cassandraSessionBean")
+	public DseSession session() throws NoSuchAlgorithmException, KeyManagementException {
+		SSLContext sslcontext = SSLContext.getInstance("TLS");
+		sslcontext.init(null, null, null);
+		decodeFileFromBase64(SSLEncodedStr());
+
+		return DseSession.builder()
+				.withSslContext(sslcontext)
+				.withAuthCredentials(username, password)
+				.withConfigLoader(driverConfigLoader()).build();
+	}
+
+```
+
+
+```
+
+private static void decodeBase64(String string) {
+		try {
+			byte[] decodedBytes;
+			FileOutputStream fop;
+			decodedBytes = Base64.getDecoder().decode(string);
+			File file = new File("/app/cassandra/ssl/truststore.jks");
+
+			if (file.createNewFile()) {
+				log.debug("JKS File is created!");
+			} else {
+				log.debug("JKS file already exists.");
+			}
+
+			fop = new FileOutputStream(file);
+			fop.write(decodedBytes);
+			fop.flush();
+			fop.close();
+
+			if (file.exists()) {
+				log.debug("JKS file created and decoded base64 value");
+			} else {
+				log.debug("File Doesn't exist");
+			}
+		} catch (Exception e) {
+			log.error("Error while writing SSL certificate to pod as .jks file {} ",
+					e.getMessage());
+		}
+	}
+
+
+```
+
