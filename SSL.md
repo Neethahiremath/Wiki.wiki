@@ -178,6 +178,8 @@ filepath is where u have cassandra json file
 sample cassandra.json can be 
 //use port with ssl or without ssl
 
+truststore-path - where u have the trust store placed
+
 ```
 
 {
@@ -205,7 +207,7 @@ sample cassandra.json can be
 			"ssl-engine-factory": {
 				"class": "DefaultSslEngineFactory",
 				"hostname-validation": true,
-				"truststore-path": "/app/cassandra/ssl/truststore.jks",
+				"truststore-path": "/app/ssl/truststore.jks",
 				"truststore-password": "******"
 			},
 			"connection": {
