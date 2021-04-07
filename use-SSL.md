@@ -241,3 +241,139 @@ truststore-path - where u have the trust store placed
 	}
 }
 ```
+
+
+another way to implement SSL :
+
+CassandraConfig:
+
+```
+
+
+  private Session session;
+  private final CassandraProperties connectorProps;
+  private final Environment environment;
+
+  @Autowired
+  public CassandraConfig(CassandraProperties connectorProps, Environment environment) {
+    this.connectorProps = connectorProps;
+    this.environment = environment;
+  }
+
+  @Bean(name = "cassandraSessionBean")
+  public Session session() {
+    connect();
+    return session;
+  }
+
+  @Bean
+  public MappingManager mappingManager(Session session) {
+    final PropertyMapper propertyMapper =
+        new DefaultPropertyMapper()
+            .setNamingStrategy(
+                new DefaultNamingStrategy(
+                    NamingConventions.LOWER_CAMEL_CASE, NamingConventions.LOWER_SNAKE_CASE));
+
+    final MappingConfiguration configuration =
+        MappingConfiguration.builder().withPropertyMapper(propertyMapper).build();
+    return new MappingManager(session, configuration);
+  }
+
+  public void connect() {
+    SocketOptions socketOptions = new SocketOptions();
+    socketOptions.setReadTimeoutMillis(3000);
+    socketOptions.setConnectTimeoutMillis(3000);
+
+    QueryOptions queryOptions =
+        new QueryOptions().setConsistencyLevel(ConsistencyLevel.LOCAL_QUORUM);
+
+    DCAwareRoundRobinPolicy lbPolicy =
+        DCAwareRoundRobinPolicy.builder().withLocalDc(connectorProps.getDatacenter()).build();
+    CodecRegistry codecRegistry = CodecRegistry.DEFAULT_INSTANCE;
+
+    // Default load balancing policy is datacenter-aware, token-aware policy
+    Cluster.Builder clusterBuilder =
+        Cluster.builder()
+            .addContactPoints(connectorProps.getContactPoints())
+            .withPort(connectorProps.getPort())
+            .withoutJMXReporting() // To ignore java.lang.NoClassDefFoundError
+            .withQueryOptions(queryOptions)
+            .withSocketOptions(socketOptions)
+            .withLoadBalancingPolicy(lbPolicy)
+            .withAuthProvider(
+                new PlainTextAuthProvider(
+                    connectorProps.getUserName(), connectorProps.getPassword()))
+            .withCodecRegistry(codecRegistry);
+
+    boolean isSSLEnabledForCassandra =
+        Arrays.stream(environment.getActiveProfiles())
+            .anyMatch(Constant.SSL_CASSANDRA::equalsIgnoreCase);
+    if (isSSLEnabledForCassandra) {
+      clusterBuilder.withSSL(createSslOptions());
+    }
+    Cluster cluster = clusterBuilder.build();
+
+    Metadata metadata = cluster.getMetadata();
+    log.info("Cluster name: {}", metadata.getClusterName());
+
+    for (Host host : metadata.getAllHosts()) {
+      log.info(
+          "Datacenter: {}, Host: {}, Rack: {}",
+          host.getDatacenter(),
+          host.getAddress(),
+          host.getRack());
+    }
+
+    session = cluster.connect();
+    session.execute("use " + connectorProps.getKeyspaceName() + ";");
+  }
+
+  private SSLOptions createSslOptions() {
+    return RemoteEndpointAwareJdkSSLOptions.builder()
+        .withSSLContext(createSslContextWithTruststore())
+        .build();
+  }
+
+  private SSLContext createSslContextWithTruststore() {
+    try {
+      return new SSLContextBuilder()
+          .loadTrustMaterial(
+              new File(connectorProps.getTrustStorePath()),
+              connectorProps.getTrustStorePassword().toCharArray())
+          .build();
+    } catch (NoSuchAlgorithmException
+        | KeyManagementException
+        | KeyStoreException
+        | CertificateException
+        | IOException e) {
+      log.error("Error while creating SslContextWithTruststore", e);
+      throw new SecurityException("Could not create SSL context", e);
+    }
+  }
+
+
+```
+
+```
+
+cassandra:
+      contact-points: localhost
+      port: 9042
+      keyspace-name: table_name
+      user-name: *****
+      password:  *****
+      datacenter: dc1
+      trustStorePassword: *****
+
+
+---
+spring:
+    profiles: sslcassandra
+
+cassandra:
+    port: 9142
+    trustStorePath: /src/resource/truststore.jks
+
+
+```
+
