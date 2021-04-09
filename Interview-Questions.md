@@ -145,7 +145,7 @@ kubernatives and cloud
 different deployment modules we have in k8
 ex: blue green, recrete, ramped, A/B testing
 
-accolite and wission
+**accolite and wission**
 
 wts encapsulation
 find the height of binary tree
@@ -207,7 +207,7 @@ haset behave when u override the equals abd hashcode ..tell the output
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/mark-and-sweep-garbage-collection-algorithm/amp/
 
-visa
+**visa**
 
 given both positive and negative number find the triplet tagt makes sum zero
 
@@ -246,7 +246,7 @@ design googke doc
 
 data structure used in parking lot 
 
-reliance jio
+**reliance jio**
 
 find local minima
 
@@ -271,7 +271,7 @@ what is contribution to ur team
 https://www.google.com/amp/s/www.geeksforgeeks.org/find-next-greater-number-set-digits/amp/
 
 
-puzzle questions
+**puzzle questions**
 
 bascate contains 10 egg and one egg is breakable, what is the average case for egg to break
 
@@ -301,7 +301,7 @@ factorial problem using recursion and normal
 
 what is the complexity of recursive factorial 
 
-american express
+**american express**
 
 balanced parenthesis code
 
