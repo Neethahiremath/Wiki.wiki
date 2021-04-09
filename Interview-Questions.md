@@ -2,20 +2,20 @@
 
 how to make class immutable
 how string is immutable
-wt is fail fats and fail safe whats diff between arraylist and linkedlist 
-how spring security did u use 
-diff flow in oauth 
-java collections can be traversed 
+wt is fail fast and fail safe whats diff between array-list and linked-list 
+what spring security you worked on
+diff flow in oAuth 
+How java collections can be traversed 
 
-if multiple overloading function with wraper clsss as parameter and i pass the input null wt happened
+if multiple overloading function with wrapper class as parameter and i pass the input null wt happened
 out : compile time error ambiguous class 
 
 
-**Hcl interview questions**
+**HCL interview questions**
 
 collection uses in java applications
 whats the use of custom exception
-ans- for layers like data layer, service layer and app later its good to throw a custum exception with more data additional and clear idea which layer has thrown 
+ans- for layers like data layer, service layer and app later its good to throw a custom exception with more data additional and clear idea which layer has thrown 
 
 which collections used in thread safe condition
 copywritearraylist, concurrenntHashmap, concurrent hashset. these are next version of synchronised map etc..
@@ -29,31 +29,27 @@ if u need latest task to fetch first which data structure do u use.
 which design patterns r used in your system
 
 how would u make sure that u have least changes in code if u change the library used from one framework library to another
-ans - use wrapper always then using the direct code of framework ex. instaed of writing code to use rest template or webclienct use wrapper class which does this framework call so that if u ahve to change back u tent to Modify only class
+ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
 
-
-**interview questions (open text ) **
+** Open text **
 
 check if arrays are anagrams
 https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
 
-dispaly the leaders in array
+display the leaders in array
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/leaders-in-an-array/amp/
-
 
 check if both array are same, if orders r different
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
 
-
 reverse the string without using another array
-find tge output of program
+find the output of program
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
 
-
-how spring internally works, navigates the call to rewuest and how dispatccher servlet works
+how spring internally works, navigates the call to request and how dispatcher servlet works
 what happens when spring boot starts
 what is @contentbody
 @acceptHeader
@@ -70,17 +66,17 @@ interested in dynamic feed update how ll u handle pagination
 design reporting system
 
 
-**lowes interview questions**
+**LOWES interview questions**
 
 write a spring scheduler 
 
 how do you deploy the jar write the command 
 
-how spring autoconfigure the couchbase 
+how spring auto-configure the couch-base 
 
-implemnt the LRU cache 
+implement the LRU cache 
 
-prepare on arraylist and linked list operations
+prepare on array-list and linked list operations
 
 how does spring puts the matrix or generate the matrix 
 
@@ -90,12 +86,11 @@ how do you implement the parallel processing with batch set
 NIO java Architecture
 spring or spring boot  
 
-
 difference between spring and spring boot 
 how did spring solve the problem of ...
 default thread cms with spring scheduler 
 
-what happenes whrn u mark the methid as @sheduler
+what happened when u mark the method as @sheduler
 
 how many threads will it assign for the job to execute 
 
@@ -124,51 +119,48 @@ is spring boot blocking or non blocking
 
 when we get a request what threads will serve the request 
 
-
-how is webflux handles the request 
+how is web-flux handles the request 
 
 wt is back pressure 
 
 wt is the diff between 
 
-explain kafka 
+explain Kafka 
 what is consistent hashing and how it works and used in application s
 
 find subset of items which solve to sum 6 
 
 how many consumers we can have in consumer groups 
 
-how many partions can we have to make it balance fetch
-
-kubernatives and cloud
+how many partions  can we have to make it balance fetch
+K8 and cloud
 
 different deployment modules we have in k8
-ex: blue green, recrete, ramped, A/B testing
+ex: blue green, recreate, ramped, A/B testing
 
 **accolite and wission**
 
-wts encapsulation
+wt is encapsulation
 find the height of binary tree
-wts diff between sleep and wait
-wts diff between hashtable and concurrent hashmap
-how concurrent hashmap works internally
-wts diif between linkedlist and arraylist
-implementa stack, singly linked list
+wt is diff between sleep and wait
+wt is diff between hash-table and concurrent hash-map
+how concurrent hash-map works internally
+wt is difference between linked-list and array-list
+implement stack, singly linked list
 add node at the beginning and insert node after given node
-seggregete 0s and 1s in an given array 
-wts diff beyween yeild and join
-how do u craete executive services
+segregate 0s and 1s in an given array 
+wt is diff between yield and join
+how do u create executive services
 find the output of program ( override) concepts
 
-in singly linked list fidn the kth node from reverse 
+in singly linked list find the kth node from reverse 
 
-what is hashset and how it is implemented 
-how linkedhashset or linkedhashmap maintains the order
+what is hash-set and how it is implemented 
+how linkedHashSet or linkedHashMap maintains the order
 throwable and error class 
 difference between submit and execute in executer service
 
-
-**walmart questions**
+**Walmart questions**
 
 arrange the input mail files in the order of user provides 
 ex: user gives R,J,U
@@ -177,14 +169,14 @@ from input RUUJR arrange it
 
 ex: https://www.geeksforgeeks.org/sort-an-array-of-0s-1s-and-2s/amp/
 
-every 3rd compartment has laggage and remaining passangers reverse it before train staarts in the pasanger order 
+every 3rd compartment has laggage and remaining passangers reverse it before train starts in the passenger order 
 
 P1,P2,L3,P4,P5,L6
 L3,P2,P1,L6,P5,P4
 
 shortest path for drinking water 
 
-word can be add or Delete or modify by one letter and tgat should be equal to another input then he win the gamr if not he loss the game 
+word can be add or Delete or modify by one letter and that should be equal to another input then he win the game if not he loss the game 
 
 abc and ab he win it
 abc and cba he lose it 
@@ -202,16 +194,16 @@ string literal and new operator of string
 
 inheritance output
 
-haset behave when u override the equals abd hashcode ..tell the output 
+haset behave when u override the equals and hashCode ..tell the output 
 
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/mark-and-sweep-garbage-collection-algorithm/amp/
 
 **visa**
 
-given both positive and negative number find the triplet tagt makes sum zero
+given both positive and negative number find the triplet that makes sum zero
 
-u have a house with cash in thrm and theif want to rob the house to maximize his profit, he can not rob the neighborhood house since they r informed of Robery 
+u have a house with cash in them and the-if want to rob the house to maximize his profit, he can not rob the neighborhoods house since they r informed of Robery 
 
 ex: 5 3 11 6 
 
@@ -219,7 +211,7 @@ if he rob 11 he cant rob 3 and 6
 
 https://www.google.com/amp/s/www.geeksforgeeks.org/find-maximum-possible-stolen-value-houses/amp/
 
-**amazon**
+**AMAZON**
 
 https://www.geeksforgeeks.org/two-elements-whose-sum-is-closest-to-zero/amp/
 
@@ -232,7 +224,7 @@ movie booking system, get the max profit with given number of seats available ea
 
 find the non zero sum close to zero
 find the non zero sum farthest to zero
-find the sum eauals to zero
+find the sum equals to zero
 
 design a swiggy system
 
@@ -242,11 +234,11 @@ max heap implementation code
 
 design digital purchase of mp3 and books 
 
-design googke doc
+design google doc
 
 data structure used in parking lot 
 
-**reliance jio**
+**reliance JIO**
 
 find local minima
 
@@ -260,7 +252,7 @@ design parking lot
 
 design tiny url system 
 
-how hashmap works internally, wts the initial capacity of hashmap and wt happens when it gets filled 
+how hashMap works internally, wt is the initial capacity of hashMap and wt happens when it gets filled 
 
 find the next greater element from same digit
 
@@ -275,7 +267,7 @@ https://www.google.com/amp/s/www.geeksforgeeks.org/find-next-greater-number-set-
 
 bascate contains 10 egg and one egg is breakable, what is the average case for egg to break
 
-hiw can u divide triangle into n equal parts
+How can u divide triangle into n equal parts
 
 u can carry max 4 bottles and trip is 6 days each day u need to drink 1 bottle how to reach the destination
 
@@ -301,7 +293,7 @@ factorial problem using recursion and normal
 
 what is the complexity of recursive factorial 
 
-**american express**
+**American express**
 
 balanced parenthesis code
 
@@ -322,21 +314,21 @@ thread pools work
 
 **endurance interview questions**
 
-expkain depency injection
+explain decency injection
 Write code for DFS and BFS 
-how elasric search works
+how elastic search works
 how splunk capture the log, if u had to design a splunk system how would u do it
 Facebook uses for mutual friends capture
 how can u traverse the graph 
-hibernet uses 
+hibernate uses 
 why cron jobs r not good to use
 messaging queue works
 design coffee wending Machine
 
 
-**azuga interview questions**
+**Azuga interview questions**
 
-reverse the singly libked list 
+reverse the singly linked list 
 reverse singly linked list with k input bases
 find the max sum sub continue array 
 whats diff between spring and spring boot
@@ -344,22 +336,22 @@ whats diff between spring and spring boot
 **sabre**
 
 remove duplicates from list of employe
-how hashcode techniq is done in java
+how hashCode technique is done in java
 how do you configure the actuator in spring 
 what end points are given to manager if he ask for matrix collection
 how spring security works - using username and password
 how do you store that username and password in database - spring provide library to encrypt, decrypt load the details retrieve and compare the details
-lombork annotations for equals and hashcode
+Lombok annotations for equals and hashCode
 
-**sig Tuole interview questions:**
+**sig Tuple interview questions:**
 
-source and destination flights with connrcting flight sort the boarding passes
+source and destination flights with connecting flight sort the boarding passes
 
 find the next greater number which is immediate in array for all arrays, which dont have will be -1 and if array is sorted in descending order then its -1 
 
 find the maximum product of n numbers from integer array of both negative and positive numbers
 
-impl dequesu and enquque if queue and how ull u ensure threadsafe 
+implement dequeue and enqueue if queue and how will u ensure threadSafe 
 
 
 
