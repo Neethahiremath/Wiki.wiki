@@ -1,142 +1,136 @@
 **AQR interview questions**
 
-how to make class immutable
-how string is immutable
-wt is fail fast and fail safe whats diff between array-list and linked-list 
-what spring security you worked on
-diff flow in oAuth 
-How java collections can be traversed 
+* how to make class immutable
+* how string is immutable
+* wt is fail fast and fail safe whats diff between array-list and linked-list 
+* what spring security you worked on
+* diff flow in oAuth 
+* How java collections can be traversed 
 
-if multiple overloading function with wrapper class as parameter and i pass the input null wt happened
-out : compile time error ambiguous class 
+* if multiple overloading function with wrapper class as parameter and i pass the input null wt happened
+* out : compile time error ambiguous class 
 
 
 **HCL interview questions**
 
-collection uses in java applications
-whats the use of custom exception
-ans- for layers like data layer, service layer and app later its good to throw a custom exception with more data additional and clear idea which layer has thrown 
+* collection uses in java applications
+* whats the use of custom exception
+* ans- for layers like data layer, service layer and app later its good to throw a custom exception with more data additional and clear idea which layer has thrown 
 
-which collections used in thread safe condition
-copywritearraylist, concurrenntHashmap, concurrent hashset. these are next version of synchronised map etc..
+* which collections used in thread safe condition
+* copywritearraylist, concurrenntHashmap, concurrent hashset. these are next version of synchronised map etc..
 
-collection are implementation of data structure
+* collection are implementation of data structure
 
-instance variables are shared across 
+* instance variables are shared across 
 
-if u need latest task to fetch first which data structure do u use.
+* if u need latest task to fetch first which data structure do u use.
 
-which design patterns r used in your system
+* which design patterns r used in your system
 
-how would u make sure that u have least changes in code if u change the library used from one framework library to another
-ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
+* how would u make sure that u have least changes in code if u change the library used from one framework library to another
+* ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
 
 **Open text**
 
-check if arrays are anagrams
-https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
+* check if arrays are anagrams
+* https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
 
-display the leaders in array
+* display the leaders in array
 
-https://www.google.com/amp/s/www.geeksforgeeks.org/leaders-in-an-array/amp/
+* https://www.google.com/amp/s/www.geeksforgeeks.org/leaders-in-an-array/amp/
 
-check if both array are same, if orders r different
+* check if both array are same, if orders r different
 
-https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
+* https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
 
-reverse the string without using another array
-find the output of program
+* reverse the string without using another array
+* find the output of program
 
-https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
+* https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
 
-how spring internally works, navigates the call to request and how dispatcher servlet works
-what happens when spring boot starts
-what is @contentbody
-@acceptHeader
-logging works in spring 
-micro services 
-authentication using oAuth tokens 
+* how spring internally works, navigates the call to request and how dispatcher servlet works
+* what happens when spring boot starts
+* what is @contentbody
+* @acceptHeader
+* logging works in spring 
+* micro services 
+* authentication using oAuth tokens 
 
 **akamai**
 
-display fizz if divisible by 5 etc 
-project details
-design twitter 
-interested in dynamic feed update how ll u handle pagination
-design reporting system
+* display fizz if divisible by 5 etc 
+* project details
+* design twitter 
+* interested in dynamic feed update how ll u handle pagination
+* design reporting system
 
 
 **LOWES**
 
-write a spring scheduler 
+* write a spring scheduler 
+* how do you deploy the jar write the command 
+* how spring auto-configure the couch-base 
+* implement the LRU cache 
+* prepare on array-list and linked list operations
+* how does spring puts the matrix or generate the matrix 
+* write the batch processing using nq1 queries and 
+* how do you implement the parallel processing with batch set 
 
-how do you deploy the jar write the command 
+* NIO java Architecture
+* spring or spring boot  
 
-how spring auto-configure the couch-base 
+* difference between spring and spring boot 
+* how did spring solve the problem of ...
+* default thread cms with spring scheduler 
 
-implement the LRU cache 
+* what happened when u mark the method as @sheduler
 
-prepare on array-list and linked list operations
+* how many threads will it assign for the job to execute 
 
-how does spring puts the matrix or generate the matrix 
+* default server cms with spring application
 
-write the batch processing using nq1 queries and 
-how do you implement the parallel processing with batch set 
+* how many threads will it defaults when application starts - 200 
 
-NIO java Architecture
-spring or spring boot  
+* completable future methods runAsync and supplyAsync diff
 
-difference between spring and spring boot 
-how did spring solve the problem of ...
-default thread cms with spring scheduler 
+* methods in executor-service 
 
-what happened when u mark the method as @sheduler
+* explain thread pool 
 
-how many threads will it assign for the job to execute 
+* data structure that is used for thread pool is queue 
 
-default server cms with spring application
+* double ended queue how it works (dequeue) 
 
-how many threads will it defaults when application starts - 200 
+* fork join queue, how it works 
+* how many fixed thread s it uses 
 
-completable future methods runAsync and supplyAsync diff
+* generation garbage collection 
 
-methods in executor-service 
+* string is immutable in java
 
-explain thread pool 
+* is spring boot blocking or non blocking
 
-data structure that is used for thread pool is queue 
+* when we get a request what threads will serve the request 
 
-double ended queue how it works (dequeue) 
+* how is web-flux handles the request 
 
-fork join queue, how it works 
-how many fixed thread s it uses 
+* wt is back pressure 
 
-generation garbage collection 
+* wt is the diff between 
 
-string is immutable in java
+* explain Kafka 
+* what is consistent hashing and how it works and used in application s
 
-is spring boot blocking or non blocking
+* find subset of items which solve to sum 6 
 
-when we get a request what threads will serve the request 
+* how many consumers we can have in consumer groups 
 
-how is web-flux handles the request 
+* how many partitions  can we have to make it balance fetch
+* K8 and cloud
 
-wt is back pressure 
-
-wt is the diff between 
-
-explain Kafka 
-what is consistent hashing and how it works and used in application s
-
-find subset of items which solve to sum 6 
-
-how many consumers we can have in consumer groups 
-
-how many partitions  can we have to make it balance fetch
-K8 and cloud
-
-different deployment modules we have in k8
-ex: blue green, recreate, ramped, A/B testing
+* different deployment modules we have in k8
+* ex: blue green, recreate, ramped, A/B testing
 
 **accolite and wission**
 
