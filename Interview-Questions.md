@@ -1,6 +1,7 @@
 **AQR interview questions**
 
 * how to make class immutable
+  https://dzone.com/articles/how-to-create-an-immutable-class-in-java
 * how string is immutable
 * wt is fail fast and fail safe whats diff between array-list and linked-list 
 * what spring security you worked on
