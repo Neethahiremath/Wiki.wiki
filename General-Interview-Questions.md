@@ -87,3 +87,40 @@ b: [bat]
 }
 
 ```
+
+
+```
+
+public class TestClass extends Animal {
+    @Override
+    public void display() {
+        System.out.print("hi");
+    }
+
+    public void display(long a) {
+        System.out.print("long" + a);
+    }
+
+    public void display(int a) {
+        System.out.print("int" + a);
+    }
+
+    public void display(short a) {
+        System.out.print("short" + a);
+    }
+
+    public static void main(String[] args) {
+        TestClass test = new TestClass();
+        test.display(12);
+
+        Animal animal = new TestClass();
+        animal.display();
+
+        Animal animal1 = new Animal();
+        animal1.display();
+
+      /*  TestClass test1 = new Animal();
+        test.display();*/
+    }
+}
+```
