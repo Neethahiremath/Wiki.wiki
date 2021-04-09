@@ -1,0 +1,92 @@
+How to get heap dump 
+What are the different garbage collectors available, and which is used in project? 
+
+```
+
+Guess the output of the program:
+
+class TestCLass {
+
+	{
+		System.out.println("Inside Block");
+	}
+
+	static {
+		System.out.println("Inside Static Block");
+	}
+
+	TestCLass() {
+		System.out.println("Inside Constructor of Class");
+	}
+
+	public static void main(String[] args) {
+
+		TestCLass obj = new TestCLass();
+
+		System.out.println("*******************");
+		
+		TestCLass obj1 = new TestCLass();
+
+	}
+
+}
+
+```
+
+
+```
+
+
+
+Guess the output:
+
+
+
+public class Animal {
+
+    void display(){
+        System.out.print("Animal class");
+    }
+}
+
+
+
+public class TestClass extends Animal{
+    @Override
+    public void display() {
+        System.out.print("hi");
+    }
+
+    public static void main(String[] args) {
+        TestClass test = new TestClass();
+        test.display();
+
+        Animal animal = new TestClass();
+        animal.display();
+
+        Animal animal1 = new Animal();
+        animal1.display();
+
+        TestClass test1 = new Animal();
+        test.display();
+    }
+}
+
+
+```
+
+can u use kafka without zookeeper 
+
+```
+
+write code for 
+
+[abc, cat,cot,bat] =>
+
+{
+a : [abc],
+c: [cat,cot]
+b: [bat]
+}
+
+```
