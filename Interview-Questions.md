@@ -37,7 +37,6 @@
 * find the output of program
 
 it was on order of execution of block of code in java
-
 example : ref below
 https://javabeginnerstutorial.com/core-java-tutorial/order-of-execution-of-blocks-in-java/#:~:text=In%20this%20article%2C%20we%20will,execution%20of%20blocks%20in%20Java.&text=As%20you%20can%20see%20STATIC,executed%20first%20and%20then%20constructor
 
