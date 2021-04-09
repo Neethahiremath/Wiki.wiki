@@ -36,6 +36,13 @@
   https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
 * find the output of program
 
+it was on order of execution of block of code in java
+
+example : ref below
+https://javabeginnerstutorial.com/core-java-tutorial/order-of-execution-of-blocks-in-java/#:~:text=In%20this%20article%2C%20we%20will,execution%20of%20blocks%20in%20Java.&text=As%20you%20can%20see%20STATIC,executed%20first%20and%20then%20constructor
+
+https://www.geeksforgeeks.org/order-execution-initialization-blocks-constructors-java/
+
 * how spring internally works, navigates the call to request and how dispatcher servlet works
 * what happens when spring boot starts
 * what is @contentbody and @acceptHeader
