@@ -31,7 +31,7 @@ which design patterns r used in your system
 how would u make sure that u have least changes in code if u change the library used from one framework library to another
 ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
 
-** Open text **
+**Open text**
 
 check if arrays are anagrams
 https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
@@ -66,7 +66,7 @@ interested in dynamic feed update how ll u handle pagination
 design reporting system
 
 
-**LOWES interview questions**
+**LOWES**
 
 write a spring scheduler 
 
@@ -132,7 +132,7 @@ find subset of items which solve to sum 6
 
 how many consumers we can have in consumer groups 
 
-how many partions  can we have to make it balance fetch
+how many partitions  can we have to make it balance fetch
 K8 and cloud
 
 different deployment modules we have in k8
