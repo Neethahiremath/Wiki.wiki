@@ -36,10 +36,7 @@ class TestCLass {
 
 ```
 
-
-
 Guess the output:
-
 
 
 public class Animal {
@@ -79,7 +76,7 @@ can u use kafka without zookeeper
 
 ```
 
-write code for 
+write code in java 8 to output a map from given list of values
 
 [abc, cat,cot,bat] =>
 
