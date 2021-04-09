@@ -15,15 +15,15 @@
 
 * collection uses in java applications
 * whats the use of custom exception
-* ans- for layers like data layer, service layer and app later its good to throw a custom exception with more data additional and clear idea which layer has thrown 
+   ans- for layers like data layer, service layer and app later its good to throw a custom exception with more data additional and clear idea which layer has thrown 
 * which collections used in thread safe condition
-* copywritearraylist, concurrenntHashmap, concurrent hashset. these are next version of synchronised map etc..
+  copywritearraylist, concurrenntHashmap, concurrent hashset. these are next version of synchronised map etc..
 * collection are implementation of data structure
 * instance variables are shared across 
 * if u need latest task to fetch first which data structure do u use.
 * which design patterns r used in your system
 * how would u make sure that u have least changes in code if u change the library used from one framework library to another
-* ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
+  ans - use wrapper always then using the direct code of framework ex. instead of writing code to use rest template or webClient use wrapper class which does this framework call so that if u have to change back u tent to Modify only class
 
 **Open text**
 
