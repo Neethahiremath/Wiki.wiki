@@ -27,14 +27,15 @@
 **Open text**
 
 * check if arrays are anagrams
-* https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
+  https://www.google.com/amp/s/www.geeksforgeeks.org/check-whether-two-strings-are-anagram-of-each-other/amp/
 * display the leaders in array
-* https://www.google.com/amp/s/www.geeksforgeeks.org/leaders-in-an-array/amp/
+  https://www.google.com/amp/s/www.geeksforgeeks.org/leaders-in-an-array/amp/
 * check if both array are same, if orders r different
-* https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
+  https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
 * reverse the string without using another array
+  https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
 * find the output of program
-* https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
+
 * how spring internally works, navigates the call to request and how dispatcher servlet works
 * what happens when spring boot starts
 * what is @contentbody and @acceptHeader
