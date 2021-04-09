@@ -34,12 +34,10 @@
 * https://www.google.com/amp/s/www.geeksforgeeks.org/check-if-two-arrays-are-equal-or-not/amp/
 * reverse the string without using another array
 * find the output of program
-
 * https://www.google.com/amp/s/www.geeksforgeeks.org/reverse-a-string-in-java/amp/
 * how spring internally works, navigates the call to request and how dispatcher servlet works
 * what happens when spring boot starts
-* what is @contentbody
-* @acceptHeader
+* what is @contentbody and @acceptHeader
 * logging works in spring 
 * micro services 
 * authentication using oAuth tokens 
@@ -64,11 +62,9 @@
 * how do you implement the parallel processing with batch set 
 * NIO java Architecture
 * spring or spring boot  
-
 * difference between spring and spring boot 
 * how did spring solve the problem of ...
 * default thread cms with spring scheduler 
-
 * what happened when u mark the method as @sheduler
 * how many threads will it assign for the job to execute 
 * default server cms with spring application
@@ -76,7 +72,6 @@
 * completable future methods runAsync and supplyAsync diff
 * methods in executor-service 
 * explain thread pool 
-
 * data structure that is used for thread pool is queue 
 * double ended queue how it works (dequeue) 
 * fork join queue, how it works 
@@ -94,7 +89,6 @@
 * how many consumers we can have in consumer groups 
 * how many partitions  can we have to make it balance fetch
 * K8 and cloud
-
 * different deployment modules we have in k8
 * ex: blue green, recreate, ramped, A/B testing
 
@@ -122,78 +116,55 @@
 
 * arrange the input mail files in the order of user provides 
 * ex: user gives R,J,U
-
 from input RUUJR arrange it 
-
 ex: https://www.geeksforgeeks.org/sort-an-array-of-0s-1s-and-2s/amp/
-
 * every 3rd compartment has laggage and remaining passangers reverse it before train starts in the passenger order 
 
 P1,P2,L3,P4,P5,L6
 L3,P2,P1,L6,P5,P4
 
 * shortest path for drinking water 
-
 * word can be add or Delete or modify by one letter and that should be equal to another input then he win the game if not he loss the game 
 
 abc and ab he win it
 abc and cba he lose it 
 
 * box has candles with diff height and each day u need to use one candle and each time u use it reduces the size by 1, how many days u can stay in forest with the box 
-
 * when do u use list and when to use arrays 
 * when do you use map 
 
-second time:
+**second time:**
 
 * https://www.google.com/amp/s/www.geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-twice/amp/
-
 * string literal and new operator of string 
-
 * inheritance output
-
 * haSet behave when u override the equals and hashCode ..tell the output 
-
-
 * https://www.google.com/amp/s/www.geeksforgeeks.org/mark-and-sweep-garbage-collection-algorithm/amp/
 
 **visa**
 
 * given both positive and negative number find the triplet that makes sum zero
-
 * u have a house with cash in them and the-if want to rob the house to maximize his profit, he can not rob the neighborhoods house since they r informed of Robery 
 
 ex: 5 3 11 6 
 
 if he rob 11 he cant rob 3 and 6
-
 https://www.google.com/amp/s/www.geeksforgeeks.org/find-maximum-possible-stolen-value-houses/amp/
 
 **AMAZON**
 
 * https://www.geeksforgeeks.org/two-elements-whose-sum-is-closest-to-zero/amp/
-
-
 * https://www.google.com/amp/s/www.geeksforgeeks.org/next-greater-element/amp/
-
 * https://www.google.com/amp/s/www.geeksforgeeks.org/palindrome-pair-in-an-array-of-words-or-strings/amp/
-
 * movie booking system, get the max profit with given number of seats available each roo and price is eual to no of l seats available for given k customer 
-
 * find the non zero sum close to zero
 * find the non zero sum farthest to zero
 * find the sum equals to zero
-
 * design a swiggy system
-
 * project and management questions
-
 * max heap implementation code
-
 * design digital purchase of mp3 and books 
-
 * design google doc
-
 * data structure used in parking lot 
 
 **reliance JIO**
