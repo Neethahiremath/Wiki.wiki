@@ -124,3 +124,45 @@ public class TestClass extends Animal {
     }
 }
 ```
+
+
+
+```
+
+
+/*
+Overloading
+applicable within the class
+if parameter dataType passed does not have exact match, it looks for parent dataType and call the method
+It calls method based on object reference and not on object. example : 
+animal a = new Dog()
+since a is assigned to animal, it looks for method having animal as parameter
+*/
+
+public class TestClass  {
+
+    public void display(Animal a) {
+        System.out.print("Animal called");
+    }
+
+    public void display(Dog a) {
+        System.out.print("Dog is called");
+    }
+
+    public static void main(String[] args) {
+
+        TestClass testClass = new TestClass();
+        Animal animal = new Animal();
+        Animal animal1 = new Dog();
+
+        Dog dog = new Dog();
+
+        testClass.display(dog);
+
+        testClass.display(animal);
+        testClass.display(animal1);
+
+    }
+}
+
+```
