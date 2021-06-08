@@ -7,3 +7,5 @@
 * concurrent HashMap 
 
 * implement blocking queue 
+
+* if you create fixed thread pool how many blocking queues will be used
