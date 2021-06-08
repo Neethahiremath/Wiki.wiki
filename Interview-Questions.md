@@ -261,6 +261,40 @@ what is the complexity of recursive factorial
 * implement dequeue and enqueue if queue and how will u ensure threadSafe 
 
 
+** guess the output **
+
+```
+
+import java.util.HashSet;
+ 
+public class Country {
+ public String name;
+ 
+ @Override
+ public int hashCode() {
+  return 31;
+ }
+ 
+ @Override
+ public boolean equals(Object obj) {
+  return true;
+ }
+ 
+ public static void main(String args[]) {
+  Country countryOne = new Country();
+  Country countryTwo = new Country();
+  countryOne.name = "India";
+  countryTwo.name = "Nepal";
+  HashSet<Country> countrySet = new HashSet<>();
+  countrySet.add(countryOne);
+  countrySet.add(countryTwo);
+  System.out.println(countrySet.size());
+ }
+}
+
+```
+
+
 **Contact person called for interview:**
 
 * +916362613144 - sap labs and golds men 
