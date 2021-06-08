@@ -16,6 +16,10 @@
 
 * interface and abstract class features in java8 
 
-* local quoram and quoram in cassandra
+* local QUORUM and QUORUM in cassandra
 
 * consistent hashing in cassandra, diff types of hashing its using and which is default
+
+* write data where will it write first -> SS table and MEM table in cassandra
+
+* why compaction is required in cassandra
