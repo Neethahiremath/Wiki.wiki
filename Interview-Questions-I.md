@@ -23,3 +23,5 @@
 * write data where will it write first -> SS table and MEM table in cassandra
 
 * why compaction is required in cassandra
+
+* what are tombstones, what will happen when you perform delete operation in cassandra
