@@ -29,3 +29,5 @@
 * what are tombstones, what will happen when you perform delete operation in cassandra
 
 * how many partitions you can have in topic max ? 
+
+* cap theorem 
