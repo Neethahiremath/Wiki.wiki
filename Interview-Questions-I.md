@@ -16,6 +16,8 @@
 
 * interface and abstract class features in java8 
 
+* if you have 10 partitions , how many max no of consumers can you have in consumer group 
+
 * local QUORUM and QUORUM in cassandra
 
 * consistent hashing in cassandra, diff types of hashing its using and which is default
