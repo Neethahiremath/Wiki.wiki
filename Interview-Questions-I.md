@@ -9,3 +9,5 @@
 * implement blocking queue 
 
 * if you create fixed thread pool how many blocking queues will be used
+
+* which thread pool is used by servlet (spring boot)
