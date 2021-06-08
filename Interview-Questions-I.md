@@ -11,3 +11,5 @@
 * if you create fixed thread pool how many blocking queues will be used
 
 * which thread pool is used by servlet (spring boot)
+
+* If we are using JDK 8 then parallel GC is the default garbage collector.
