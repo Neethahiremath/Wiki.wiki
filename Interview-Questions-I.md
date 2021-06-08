@@ -16,4 +16,6 @@
 
 * interface and abstract class features in java8 
 
+* local quoram and quoram in cassandra
+
 * consistent hashing in cassandra, diff types of hashing its using and which is default
