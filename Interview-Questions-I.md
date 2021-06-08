@@ -15,3 +15,5 @@
 * If we are using JDK 8 then parallel GC is the default garbage collector.
 
 * interface and abstract class features in java8 
+
+* consistent hashing in cassandra, diff types of hashing its using and which is default
