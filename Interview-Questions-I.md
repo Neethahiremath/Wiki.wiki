@@ -13,3 +13,5 @@
 * which thread pool is used by servlet (spring boot)
 
 * If we are using JDK 8 then parallel GC is the default garbage collector.
+
+* interface and abstract class features in java8 
