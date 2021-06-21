@@ -1,3 +1,7 @@
+controller:
+
+
+
 ```
 
 
@@ -27,3 +31,28 @@ add @MockBean for other dependent services
 
 
 ```
+
+
+power mock:
+
+```
+
+@RunWith(PowerMockRunner.class)
+@PrepareForTest(WelcomeUtil.class)
+public class PowermockStaticMethodTest {
+
+    @Test
+    public void shouldMockStaticMethodTest() {
+        final String value = "Guten Tag John";
+
+        mockStatic(WelcomeUtil.class);
+
+        when(WelcomeUtil.generateWelcome("John")).thenReturn(value);
+
+        assertEquals("Guten Tag John", WelcomeUtil.generateWelcome("John"));
+    }
+}
+
+```
+
+https://frontbackend.com/java/how-to-mock-static-methods-with-mockito
