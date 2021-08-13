@@ -71,5 +71,71 @@ public int updateRollOverStatus(@Param("id") String id,
 ```
 
 
+```
+package com.lowes.capacity.utility;
+import org.hibernate.HibernateException;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.Types;
+/**
+ * To convert Enum to PostgreSQLENUMType
+ */
+public class PostgreSQLEnumType extends org.hibernate.type.EnumType {
+    public void nullSafeSet(PreparedStatement st, Object value, int index, SharedSessionContractImplementor session)
+            throws HibernateException, SQLException {
+        st.setObject(index, value != null ? ((Enum) value).name() : null, Types.OTHER);
+    }
+}
+```
 
+```
+package com.lowes.capacity.model.entity;
+import com.lowes.capacity.utility.FulfilmentType;
+import com.lowes.capacity.utility.NodeStatus;
+import com.lowes.capacity.utility.PostgreSQLEnumType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Type;
+import org.hibernate.annotations.TypeDef;
+import javax.persistence.*;
+import java.io.Serializable;
+import java.sql.Date;
+import java.sql.Timestamp;
+
+@Entity
+@Table(name = "table")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@TypeDef(name = "pgsql_enum",
+        typeClass = PostgreSQLEnumType.class)
+public class CapacityAudit implements Serializable {
+    private static final long serialVersionUID = -2343243243242432341L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "audit_Id_generator")
+    @SequenceGenerator(name = "audit_Id_generator", sequenceName = "seq", allocationSize = 1)
+    @Column(name = "id")
+    private Long Id;
+    @Column(name = "animal_id")
+    private String animalId;
+    @Column(name = "type")
+    @Enumerated(EnumType.STRING)
+    @Type(type = "pgsql_enum")
+    private Type type;
+    @Column(name = "date")
+    private Date date;
+
+    @Column(name = "created_timestamp")
+    private Timestamp createdTimestamp;
+    @Column(name = "status")
+    @Enumerated(EnumType.STRING)
+    @Type(type = "pgsql_enum")
+    private status status;
+}
+
+```
 
