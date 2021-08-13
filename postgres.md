@@ -116,8 +116,8 @@ import java.sql.Timestamp;
 public class CapacityAudit implements Serializable {
     private static final long serialVersionUID = -2343243243242432341L;
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "audit_Id_generator")
-    @SequenceGenerator(name = "audit_Id_generator", sequenceName = "seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "id_generator")
+    @SequenceGenerator(name = "id_generator", sequenceName = "seq", allocationSize = 1)
     @Column(name = "id")
     private Long Id;
     @Column(name = "animal_id")
