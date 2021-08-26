@@ -139,3 +139,22 @@ public class CapacityAudit implements Serializable {
 
 ```
 
+
+```
+
+@Bean
+@Primary
+public HikariDataSource dataSource() {
+    return new HikariDataSource(getHikariConfig());
+}
+private HikariConfig getHikariConfig() {
+    HikariConfig hikaConfig = new HikariConfig();
+    hikaConfig.setJdbcUrl(url);
+    hikaConfig.setUsername(username);
+    hikaConfig.setPassword(password);
+    hikaConfig.setMaximumPoolSize(maxPoolSize);
+    return hikaConfig;
+}
+
+```
+
