@@ -60,7 +60,7 @@ https://frontbackend.com/java/how-to-mock-static-methods-with-mockito
 
 for controller test:
 
-
+```
 @WebMvcTest(ClassName.class)
 public class ClassNameTest {
 
@@ -94,6 +94,8 @@ public class ClassNameTest {
                 .andExpect(status().isOk());
     }
 
+```
+
 if any security for post call and we need to remove that while checking, we can add the annotation @AutoConfigureMockMvc(addFilters = false)
 in test class. 
 
@@ -101,5 +103,4 @@ this will be true by default. set this value to false.
 
 @AutoConfigureMockMvc(addFilters = false)
 
-```
 
