@@ -56,3 +56,50 @@ public class PowermockStaticMethodTest {
 ```
 
 https://frontbackend.com/java/how-to-mock-static-methods-with-mockito
+
+
+for controller test:
+
+
+@WebMvcTest(ClassName.class)
+public class ClassNameTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+ @Autowired
+    private
+    Gson gson;
+
+
+  @Test
+    void test() throws Exception {
+
+        mvc.perform(delete("/{mapName}", "123")
+                .accept(MediaType.APPLICATION_JSON)
+                .content(gson.toJson(Arrays.asList("123,"345")))
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk());
+    }
+
+
+
+ @Test
+    void test() throws Exception {
+
+        mvc.perform(get("/item/{itemNumber}","123")
+                .accept(MediaType.APPLICATION_JSON)
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk()).andExpect(MockMvcResultMatchers.content().string("\"Map is empty\""))
+                .andExpect(status().isOk());
+    }
+
+if any security for post call and we need to remove that while checking, we can add the annotation @AutoConfigureMockMvc(addFilters = false)
+in test class. 
+
+this will be true by default. set this value to false. 
+
+@AutoConfigureMockMvc(addFilters = false)
+
+```
+
