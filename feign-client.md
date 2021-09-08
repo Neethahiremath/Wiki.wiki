@@ -5,19 +5,23 @@ http://localhost:8080/test
 
 in yml u have 
 
+```
 config:
     url: http://localhost:8080/test
+
+```
 
 
 add below dependency in pom 
 
 
+```
  <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
             <version>2.1.1.RELEASE</version>
  </dependency>
-
+```
 
 add @EnableFeignClients to main class
 
