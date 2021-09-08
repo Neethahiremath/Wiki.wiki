@@ -6,15 +6,27 @@ add below dependency in pom file
 ```
 
 <dependency>
-			<groupId>net.sf.ehcache</groupId>
-			<artifactId>ehcache</artifactId>
-		</dependency>
+<groupId>net.sf.ehcache</groupId>
+<artifactId>ehcache</artifactId>
+</dependency>
 		
 ```
 
 
 add @EnableCaching to main method
-add below cache manager code 
+
+```
+@Configuration
+@EnableCaching
+public class Application {
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+}
+
+```
+
+add below cache manager code in configuration class
 
 ```
 
