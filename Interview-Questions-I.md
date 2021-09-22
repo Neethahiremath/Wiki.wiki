@@ -31,3 +31,13 @@
 * how many partitions you can have in topic max ? 
 
 * cap theorem 
+
+* difference between rabit mq and kafka 
+
+* how do u get single list from multiple list using java8
+
+* why java8 is called functional programming 
+
+* what is the rate messages are pushed and consumed in kafka
+
+* kafka is which type as part of cap theorem.
