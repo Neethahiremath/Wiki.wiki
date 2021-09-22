@@ -41,3 +41,5 @@
 * what is the rate messages are pushed and consumed in kafka
 
 * kafka is which type as part of cap theorem.
+
+* what is the threshold limit of data size, producer right to the topic 
