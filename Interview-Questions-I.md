@@ -43,3 +43,5 @@
 * kafka is which type as part of cap theorem.
 
 * what is the threshold limit of data size, producer right to the topic 
+
+
