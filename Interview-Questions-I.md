@@ -44,4 +44,8 @@
 
 * what is the threshold limit of data size, producer right to the topic 
 
+* how spring will handle the circular dependency 
+
+https://www.baeldung.com/circular-dependencies-in-spring
+
 
