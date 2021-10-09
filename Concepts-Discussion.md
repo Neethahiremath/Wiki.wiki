@@ -164,7 +164,13 @@ class SelectionSort
 
 ```
 
-In place sorting are :
+In place sorting are : one extra space 
 Selection sorting 
 Insertion sorting 
+
+Stable sorting : order is maintained after and before sorting for duplicate keys. 
+ex: Insertion sort, Merge sort etc ..
+Unstable sort Example: Quick sort and heap sort 
+
+
 
