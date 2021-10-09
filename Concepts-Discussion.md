@@ -417,3 +417,125 @@ class Queue {
 
 The deque interface is implemented by a deque data structure which is a collection that can insert and delete elements from both the ends. The two classes i.e. ArrayDeque and LinkedList implement the deque interface. We can use these classes to implement the functionality of the deque interface
 
+Trees:
+
+Breath first traversal also called as level order: uses queue
+https://www.geeksforgeeks.org/level-order-tree-traversal/
+
+```
+void printInorder(Node node)
+    {
+        if (node == null)
+            return;
+ 
+        /* first recur on left child */
+        printInorder(node.left);
+ 
+        /* then print the data of node */
+        System.out.print(node.key + " ");
+ 
+        /* now recur on right child */
+        printInorder(node.right);
+    }
+```
+
+
+```
+void printPreorder(Node node)
+    {
+        if (node == null)
+            return;
+ 
+        /* first print data of node */
+        System.out.print(node.key + " ");
+ 
+        /* then recur on left subtree */
+        printPreorder(node.left);
+ 
+        /* now recur on right subtree */
+        printPreorder(node.right);
+    }
+ ```
+
+```
+void printPostorder(Node node)
+    {
+        if (node == null)
+            return;
+ 
+        // first recur on left subtree
+        printPostorder(node.left);
+ 
+        // then recur on right subtree
+        printPostorder(node.right);
+ 
+        // now deal with the node
+        System.out.print(node.key + " ");
+    }
+
+```
+
+BFS with Graph 
+
+https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/
+
+
+```
+
+class Graph
+{
+    private int V;   // No. of vertices
+    private LinkedList<Integer> adj[]; //Adjacency Lists
+ 
+    // Constructor
+    Graph(int v)
+    {
+        V = v;
+        adj = new LinkedList[v];
+        for (int i=0; i<v; ++i)
+            adj[i] = new LinkedList();
+    }
+ 
+    // Function to add an edge into the graph
+    void addEdge(int v,int w)
+    {
+        adj[v].add(w);
+    }
+ 
+    // prints BFS traversal from a given source s
+    void BFS(int s)
+    {
+        // Mark all the vertices as not visited(By default
+        // set as false)
+        boolean visited[] = new boolean[V];
+ 
+        // Create a queue for BFS
+        LinkedList<Integer> queue = new LinkedList<Integer>();
+ 
+        // Mark the current node as visited and enqueue it
+        visited[s]=true;
+        queue.add(s);
+ 
+        while (queue.size() != 0)
+        {
+            // Dequeue a vertex from queue and print it
+            s = queue.poll();
+            System.out.print(s+" ");
+ 
+            // Get all adjacent vertices of the dequeued vertex s
+            // If a adjacent has not been visited, then mark it
+            // visited and enqueue it
+            Iterator<Integer> i = adj[s].listIterator();
+            while (i.hasNext())
+            {
+                int n = i.next();
+                if (!visited[n])
+                {
+                    visited[n] = true;
+                    queue.add(n);
+                }
+            }
+        }
+    }
+
+```
