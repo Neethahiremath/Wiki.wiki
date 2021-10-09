@@ -423,6 +423,31 @@ Breath first traversal also called as level order: uses queue
 https://www.geeksforgeeks.org/level-order-tree-traversal/
 
 ```
+
+ void printLevelOrder()
+    {
+        Queue<Node> queue = new LinkedList<Node>();
+        queue.add(root);
+        while (!queue.isEmpty()) {
+      
+            Node tempNode = queue.poll();
+            System.out.print(tempNode.data + " ");
+ 
+            /*Enqueue left child */
+            if (tempNode.left != null) {
+                queue.add(tempNode.left);
+            }
+ 
+            /*Enqueue right child */
+            if (tempNode.right != null) {
+                queue.add(tempNode.right);
+            }
+        }
+    }
+
+```
+
+```
 void printInorder(Node node)
     {
         if (node == null)
@@ -539,3 +564,31 @@ class Graph
     }
 
 ```
+
+Height of tree 
+
+```
+
+function maxDepth(node)
+    {
+        if (node == null)
+            return 0;
+        else
+        {
+            /* compute the depth of each subtree */
+            let lDepth = maxDepth(node.left);
+            let rDepth = maxDepth(node.right);
+   
+            /* use the larger one */
+            if (lDepth > rDepth)
+                return (lDepth + 1);
+             else
+                return (rDepth + 1);
+        }
+    }
+
+```
+
+you can use level ordering for finding the height, by counting the level (add null to queue at each level) and if we get null increment the count 
+
+
