@@ -473,3 +473,5 @@ class Queue {
 
 ```
 
+The deque interface is implemented by a deque data structure which is a collection that can insert and delete elements from both the ends. The two classes i.e. ArrayDeque and LinkedList implement the deque interface. We can use these classes to implement the functionality of the deque interface
+
