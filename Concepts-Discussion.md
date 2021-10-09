@@ -164,6 +164,9 @@ class SelectionSort
 
 ```
 
+time complexity: O(n2)
+space complexity: O(1)
+
 In place sorting are : one extra space 
 Selection sorting 
 Insertion sorting 
@@ -171,6 +174,89 @@ Insertion sorting
 Stable sorting : order is maintained after and before sorting for duplicate keys. 
 ex: Insertion sort, Merge sort etc ..
 Unstable sort Example: Quick sort and heap sort 
+
+
+Bubble Sort:
+
+
+```
+
+class BubbleSort
+{
+    void bubbleSort(int arr[])
+    {
+        int n = arr.length;
+        for (int i = 0; i < n-1; i++)
+            for (int j = 0; j < n-i-1; j++)
+                if (arr[j] > arr[j+1])
+                {
+                    // swap arr[j+1] and arr[j]
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+    }
+ 
+    /* Prints the array */
+    void printArray(int arr[])
+    {
+        int n = arr.length;
+        for (int i=0; i<n; ++i)
+            System.out.print(arr[i] + " ");
+        System.out.println();
+    }
+ 
+    // Driver method to test above
+    public static void main(String args[])
+    {
+        BubbleSort ob = new BubbleSort();
+        int arr[] = {64, 34, 25, 12, 22, 11, 90};
+        ob.bubbleSort(arr);
+        System.out.println("Sorted array");
+        ob.printArray(arr);
+    }
+}
+
+```
+
+time complexity: O(n2)
+space complexity: O(1)
+
+
+**Insertion sort:**
+
+```
+  void sort(int arr[])
+    {
+        int n = arr.length;
+        for (int i = 1; i < n; ++i) {
+            int key = arr[i];
+            int j = i - 1;
+ 
+            /* Move elements of arr[0..i-1], that are
+               greater than key, to one position ahead
+               of their current position */
+            while (j >= 0 && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j = j - 1;
+            }
+            arr[j + 1] = key;
+        }
+    }
+ 
+```
+time complexity: O(n2)
+space complexity: O(1)
+
+
+Quick Sort:
+
+https://www.youtube.com/watch?v=7h1s2SojIRw
+
+Merge sort:
+
+time complexity: O(nlogn)
+space complexity: O(n)
 
 
 
