@@ -3,6 +3,8 @@ Java Architecture and Garbage Collectors:
 
 JDK contains JRE and JVM
 
+https://www.geeksforgeeks.org/jvm-works-jvm-architecture/
+
 
 **Types:**
 
@@ -35,8 +37,6 @@ used in java11 and more.
 
 https://www.baeldung.com/java-classnotfoundexception-and-noclassdeffounderror
 
-https://www.geeksforgeeks.org/jvm-works-jvm-architecture/
-
 https://medium.com/@kasunpdh/garbage-collection-how-its-done-d48135c7fe77
 
 https://www.geeksforgeeks.org/types-of-jvm-garbage-collectors-in-java-with-implementation-details/
@@ -47,5 +47,59 @@ https://www.geeksforgeeks.org/types-of-jvm-garbage-collectors-in-java-with-imple
      System.gc();
      Runtime.getRuntime().gc();
 
+**Searching:**
+
+Linear Search:
+time complexity o(n)
+space complexity o(1)
+
+```
+
+public static int linearSearch(int arr[], int elementToSearch) {
+
+    for (int index = 0; index < arr.length; index++) {
+        if (arr[index] == elementToSearch)
+            return index;
+    }
+    return -1;
+}
+
+```
+
+Binary search:
+
+time complexity o(logn)
+space complexity o(1)
+
+```
+
+public static int binarySearch(int arr[], int elementToSearch) {
+
+    int firstIndex = 0;
+    int lastIndex = arr.length - 1;
+
+    // termination condition (element isn't present)
+    while(firstIndex <= lastIndex) {
+        int middleIndex = (firstIndex + lastIndex) / 2;
+        // if the middle element is our goal element, return its index
+        if (arr[middleIndex] == elementToSearch) {
+            return middleIndex;
+        }
+
+        // if the middle element is smaller
+        // point our index to the middle+1, taking the first half out of consideration
+        else if (arr[middleIndex] < elementToSearch)
+            firstIndex = middleIndex + 1;
+
+        // if the middle element is bigger
+        // point our index to the middle-1, taking the second half out of consideration
+        else if (arr[middleIndex] > elementToSearch)
+            lastIndex = middleIndex - 1;
+
+    }
+    return -1;
+}
+
+```
 
 
