@@ -239,3 +239,144 @@ public static int count(int n,char t1,char t2,char t3){
 
 ```
 
+Left view of node:
+
+```
+
+private static void printLeftView(Node root)
+    {
+        if (root == null)
+            return;
+ 
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(root);
+ 
+        while (!queue.isEmpty()) {
+            // number of nodes at current level
+            int n = queue.size();
+ 
+            // Traverse all nodes of current level
+            for (int i = 1; i <= n; i++) {
+                Node temp = queue.poll();
+ 
+                // Print the left most element at
+                // the level
+                if (i == 1)
+                    System.out.print(temp.data + " ");
+ 
+                // Add left node to queue
+                if (temp.left != null)
+                    queue.add(temp.left);
+ 
+                // Add right node to queue
+                if (temp.right != null)
+                    queue.add(temp.right);
+            }
+        }
+    }
+
+```
+
+right view binary tree 
+
+```
+void rightView(Node root)
+    {
+        if (root == null) {
+            return;
+        }
+ 
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+ 
+        while (!q.isEmpty()) {
+ 
+            // get number of nodes for each level
+            int n = q.size();
+ 
+            // traverse all the nodes of the current level
+            for (int i = 0; i < n; i++) {
+                Node curr = q.poll();
+ 
+                // print the last node of each level
+                if (i == n - 1) {
+                    System.out.print(curr.data);
+                    System.out.print(" ");
+                }
+ 
+                // if left child is not null add it into
+                // the
+                // queue
+                if (curr.left != null) {
+                    q.add(curr.left);
+                }
+ 
+                // if right child is not null add it into
+                // the
+                // queue
+                if (curr.right != null) {
+                    q.add(curr.right);
+                }
+            }
+        }
+    }
+
+```
+
+
+top view of binary search 
+
+```
+
+https://www.techiedelight.com/print-top-view-binary-tree/
+
+
+```
+
+static void topView( Node root)
+{
+    // Base case
+    if (root == null) {
+        return;
+    }
+ 
+    // Take a temporary node
+    Node temp = null;
+ 
+    // Queue to do BFS
+    Queue<Pair > q =  new LinkedList<Pair>();
+ 
+    // map to store node at each vartical distance
+    Map<Integer, Integer> mp = new TreeMap<Integer, Integer>();
+ 
+    q.add(new Pair( root, 0 ));
+ 
+    // BFS
+    while (q.size()>0) {
+ 
+        temp = q.peek().first;
+        int d = q.peek().second;
+        q.remove();
+ 
+        // If any node is not at that vertical distance
+        // just insert that node in map and print it
+        if (mp.get(d) == null) {mp.put(d, temp.data);
+        }
+ 
+        // Continue for left node
+        if (temp.left!=null) {
+            q.add(new Pair( temp.left, d - 1 ));
+        }
+ 
+        // Continue for right node
+        if (temp.right!=null) {
+            q.add(new Pair( temp.right, d + 1 ));
+        }
+    }
+    for(Integer data:mp.values()){
+       System.out.print( data + " ");
+    }
+}
+
+```
+
