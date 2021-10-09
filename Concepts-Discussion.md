@@ -595,4 +595,8 @@ RestAPI maturity model :
 
 https://restfulapi.net/richardson-maturity-model/
 
+Spring Basics:
+
+https://www.interviewbit.com/spring-interview-questions/
+
 
