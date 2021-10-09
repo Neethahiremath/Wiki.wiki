@@ -49,7 +49,7 @@ https://www.geeksforgeeks.org/types-of-jvm-garbage-collectors-in-java-with-imple
 
 **Searching:**
 
-Linear Search:
+**Linear Search:**
 time complexity o(n)
 space complexity o(1)
 
@@ -66,7 +66,11 @@ public static int linearSearch(int arr[], int elementToSearch) {
 
 ```
 
-Binary search:
+Linear Search can be used for searching in a small and unsorted set of data which is guaranteed not to increase in size by much.
+
+It is a very basic search algorithm but due to its linear increase in time complexity, it does not find application in many production systems.
+
+**Binary search:**
 
 time complexity o(logn)
 space complexity o(1)
@@ -101,5 +105,10 @@ public static int binarySearch(int arr[], int elementToSearch) {
 }
 
 ```
+
+It is the most commonly used search algorithm in most of the libraries for searching. The Binary Search tree is used by many data structures as well which store sorted data.
+
+Binary Search is also implemented in Java APIs in the Arrays.binarySearch method.
+
 
 
