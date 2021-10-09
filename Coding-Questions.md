@@ -207,3 +207,35 @@ Node reverse(Node head, int k)
     }
 
 ```
+
+
+https://www.geeksforgeeks.org/iterative-tower-of-hanoi/
+
+```
+
+public static void main(String[] args) {
+
+    char t1='t';
+    char t2='u';
+    char t3='v';
+    System.out.println(count(5,t1, t2,t3));
+}
+
+public static int count(int n,char t1,char t2,char t3){
+
+    if(n==1){
+        return 1;
+    }
+
+    //move from t1 to t3 with t2 as auxillary
+    int step1=count(n-1,t1,t3,t2);
+    int step2=1;
+    //move from t3 to t2 with t1 as auxillary
+    int step3=count(n-1,t3,t2,t1);
+
+    return step1+step2+step3;
+
+}
+
+```
+
