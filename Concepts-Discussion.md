@@ -621,4 +621,41 @@ Spring Life Cycle:
 https://reflectoring.io/spring-bean-lifecycle/
 
 
+Kafka:
+
+https://www.youtube.com/watch?v=kDx8hZhvCQ0
+
+https://www.oreilly.com/library/view/kafka-the-definitive/9781491936153/ch04.html
+
+Kafka cluster->kafka broker->topic->partition > offset 
+
+partition can have maximum one consumer to read but consumer can read from multiple partition.
+
+cleanup.policy can be of 2 types
+delete
+compact 
+
+in delete once the message is consumed by consumer, to read it again u need to either reset the offset or rename the consumer group.
+sending the partition key is not mandatory 
+compact message will be available for a key multiple value, till the retention is over.
+after the retention, for a key we will have single latest value in the topic and older value will be deleted.
+retension.ms is the attribute to set the time to leave.
+sending the partition key is mandatory for compact topic.
+
+concurrency attribute is no of consumers for a given instance of application. 
+so if we have 3 instance of application, we will have 3 * concurrency =  no of consumers in consumer group
+
+auto.offset.reset can have 2 values
+earliest
+latest 
+
+This means that when consumer gets restarted or new consumer group is assigned after rebalance, based on this attributes messages to process will be picked.
+new messages flowing  will be the "latest"
+older messages  will be the "earliest"
+
+
+
+
+
+
 
