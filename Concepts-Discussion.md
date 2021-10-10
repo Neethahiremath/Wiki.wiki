@@ -599,4 +599,26 @@ Spring Basics:
 
 https://www.interviewbit.com/spring-interview-questions/
 
+The Spring IoC container is at the core of the Spring Framework. The container will create the objects, wire them together, configure them, and manage their complete life cycle from creation till destruction. The Spring container uses dependency injection (DI) to manage the components that make up an application.
+
+Spring provides following two types of containers.
+
+BeanFactory container
+ApplicationContext container
+
+https://howtodoinjava.com/spring-core/different-spring-ioc-containers/
+
+Types of ApplicationContext container
+
+FileSystemXmlApplicationContext 
+ClassPathXmlApplicationContext 
+WebXmlApplicationContext
+ConfigurableApplicationContext
+
+
+Spring Life Cycle:
+
+https://reflectoring.io/spring-bean-lifecycle/
+
+
 
