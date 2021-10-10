@@ -674,6 +674,8 @@ if you need any compaction, go for avroSerializer
 
 interceptor-classes : this will help to gather information and monitoring the matrix in control center.
 
+yml configuration:
+
 ```
 
 kafka:
@@ -711,6 +713,8 @@ kafka:
         ssl-truststore-password: *****
 
 ```
+
+producer config:
 
 ```
 
