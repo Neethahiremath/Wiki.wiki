@@ -978,8 +978,8 @@ Each Quorum- a write must succeed on a quorum of replica nodes in all data cente
 All- a write must succeed on all replica nodes.(Lowest availability)
 
 **Read consistency level**
-One- reads from the closest node holding the data.
-Quorum- return a result from quorum of servers with the most recent timestamp for the data.
-Local Quorum- return a result from a quorum of servers with the most recent timestamp for the data in the same data center as the coordinator node.
-Each Quorum- return a result from a quorum of servers with the most recent timestamp in all data centers.
-All- return a result from all replica nodes.
+* One- reads from the closest node holding the data.
+* Quorum- return a result from quorum of servers with the most recent timestamp for the data.
+* Local Quorum- return a result from a quorum of servers with the most recent timestamp for the data in the same data center as the coordinator node.
+* Each Quorum- return a result from a quorum of servers with the most recent timestamp in all data centers.
+* All- return a result from all replica nodes.
