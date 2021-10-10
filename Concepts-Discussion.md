@@ -621,7 +621,7 @@ Spring Life Cycle:
 https://reflectoring.io/spring-bean-lifecycle/
 
 
-Kafka:
+**Kafka:**
 
 https://www.youtube.com/watch?v=kDx8hZhvCQ0
 
@@ -631,7 +631,7 @@ Kafka cluster->kafka broker->topic->partition > offset
 
 partition can have maximum one consumer to read but consumer can read from multiple partition.
 
-cleanup.policy can be of 2 types
+**cleanup.policy can be of 2 types**
 delete
 compact 
 
@@ -642,10 +642,10 @@ after the retention, for a key we will have single latest value in the topic and
 retension.ms is the attribute to set the time to leave.
 sending the partition key is mandatory for compact topic.
 
-concurrency attribute is no of consumers for a given instance of application. 
+**concurrency** attribute is no of consumers for a given instance of application. 
 so if we have 3 instance of application, we will have 3 * concurrency =  no of consumers in consumer group
 
-auto.offset.reset can have 2 values
+**auto.offset.reset** can have 2 values
 earliest
 latest 
 
@@ -653,9 +653,197 @@ This means that when consumer gets restarted or new consumer group is assigned a
 new messages flowing  will be the "latest"
 older messages  will be the "earliest"
 
+producer will always send the data to leader partition and data will be replicated to replica partitions. 
+ack set to "ALL", "1" etc..
+if its set to 1, it just waits for leader partition to acknowledgement
+if set to "ALL", it waits for acknowledgement from minimum inSync replicas (min.insync.replicas)
+
+batch-size: 16384
+buffer-memory: 33554432
+
+batch-size: no of messages publish to Kafka topic 
+buffer-memory: next set of messages to be sent is stored in memory.
+
+enable-auto-commit : Kafka by default commits for every 5 sec if this is set to true
+
+linger-ms: minimum wait time for producing the messages in batch to topic. 
+
+key-serializer and value-serializer : StringSerializer, avroSerializer based on how you are sending the message to topic.
+
+if you need any compaction, go for avroSerializer
+
+interceptor-classes : this will help to gather information and monitoring the matrix in control center.
+
+```
+
+kafka:
+    producer:
+        topicname: topicname
+        bootstrap-servers: localhost:9092
+        acks: all
+        batch-size: 16384
+        buffer-memory: 33554432
+        key-serializer:  org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        linger-ms: 1
+        retries: 0
+        interceptor-classes: io.confluent.monitoring.clients.interceptor.MonitoringProducerInterceptor
+        ssl-enabled: false
+        ssl-security-protocol: SSL
+        ssl-truststore-location: src/main/resources/truststore.jks
+        ssl-truststore-password: ****
+   
+
+    consumer:
+        bootstrap-servers: localhost:9092
+        topic: topicname
+        auto-commit-interval-ms: 500
+        auto-offset-reset: earliest
+        enable-auto-commit: true
+        session-timeout-ms: 10000
+        max-poll-records: 200
+        max-poll-interval: 3000000
+        group-id: groupid
+        concurrency: 1
+        ssl-enabled: false
+        ssl-security-protocol: SSL
+        ssl-truststore-location: src/main/resources/truststore.jks
+        ssl-truststore-password: *****
+
+```
+
+```
 
 
+@Configuration
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "kafka.producer")
+@Slf4j
+public class KafkaProducerConfig {
+  private List<String> bootstrapServers;
+  private String acks;
+  private String retries;
+  private String batchSize;
+  private String lingerMs;
+  private String bufferMemory;
+  private String keySerializer;
+  private String valueSerializer;
+  private String interceptorClasses;
+  private boolean sslEnabled;
+  private String sslSecurityProtocol;
+  private String sslTruststoreLocation;
+  private String sslTruststorePassword;
+  private String topicName;
 
 
+  @Bean(name = "producer")
+  public KafkaProducer<String, String> kafkaProducer() {
+    return new KafkaProducer<>(getDefaultProperties());
+  }
+
+  private Properties getDefaultProperties() {
+    Properties props = new Properties();
+    props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, String.join(",", bootstrapServers));
+    props.put(ProducerConfig.ACKS_CONFIG, acks);
+    props.put(ProducerConfig.RETRIES_CONFIG, retries);
+    props.put(ProducerConfig.BATCH_SIZE_CONFIG, batchSize);
+    props.put(ProducerConfig.LINGER_MS_CONFIG, lingerMs);
+    props.put(ProducerConfig.BUFFER_MEMORY_CONFIG, bufferMemory);
+    props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, keySerializer);
+    props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, valueSerializer);
+    props.put(ProducerConfig.INTERCEPTOR_CLASSES_CONFIG, interceptorClasses);
+    setupSsl(props);
+    return props;
+  }
 
 
+  private void setupSsl(final Properties props) {
+    if (sslEnabled) {
+      props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, sslSecurityProtocol);
+      props.put(SslConfigs.SSL_TRUSTSTORE_LOCATION_CONFIG, sslTruststoreLocation);
+      props.put(SslConfigs.SSL_TRUSTSTORE_PASSWORD_CONFIG, sslTruststorePassword);
+      props.put("ssl.endpoint.identification.algorithm", StringUtils.EMPTY);
+
+      props.put("confluent.monitoring.interceptor.security.protocol", sslSecurityProtocol);
+      props.put("confluent.monitoring.interceptor.ssl.truststore.location", sslTruststoreLocation);
+      props.put("confluent.monitoring.interceptor.ssl.truststore.password", sslTruststorePassword);
+    }
+  }
+```
+
+consumer config:
+
+```
+
+@Configuration
+@ConfigurationProperties(prefix = "kafka.consumer")
+@Getter
+@Setter
+@EnableKafka
+@Slf4j
+public class KafkaConsumerConfig {
+
+    private String bootstrapServers;
+    private String autoOffsetReset;
+    private int sessionTimeoutMs;
+    private Boolean enableAutoCommit;
+    private int autoCommitIntervalMs;
+    private int maxPollRecords;
+    private int maxPollInterval;
+    private String groupId;
+    private int concurrency;
+    private String topic;
+    private boolean sslEnabled;
+    private String sslSecurityProtocol;
+    private String sslTruststoreLocation;
+    private String sslTruststorePassword;
+
+    @Bean
+    public KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, String> factory =
+                new ConcurrentKafkaListenerContainerFactory<>();
+
+        factory.setConsumerFactory(consumerFactory());
+        factory.getContainerProperties().setPollTimeout(maxPollInterval);
+        factory.setConcurrency(concurrency);
+        return factory;
+    }
+
+    @Bean
+    public ConsumerFactory<String, String> consumerFactory() {
+        Map<String, Object> props = new HashMap<>();
+
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+        props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+        props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, autoOffsetReset);
+        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, enableAutoCommit);
+        props.put(ConsumerConfig.AUTO_COMMIT_INTERVAL_MS_CONFIG, autoCommitIntervalMs);
+        props.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, sessionTimeoutMs);
+        props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, maxPollRecords);
+        props.put(ConsumerConfig.MAX_POLL_INTERVAL_MS_CONFIG, maxPollInterval);
+        props.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
+
+        setupSsl(props);
+        
+		log.info("TopicName {}, concurrency {}, groupID {}", topic, concurrency, groupId);
+
+
+		return new DefaultKafkaConsumerFactory<>(props);
+	}
+
+    private void setupSsl(final Map<String, Object> props) {
+        if (sslEnabled) {
+            props.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, sslSecurityProtocol);
+            props.put(SslConfigs.SSL_TRUSTSTORE_LOCATION_CONFIG, sslTruststoreLocation);
+            props.put(SslConfigs.SSL_TRUSTSTORE_PASSWORD_CONFIG, sslTruststorePassword);
+            props.put("ssl.endpoint.identification.algorithm", StringUtils.EMPTY);
+
+            props.put("confluent.monitoring.interceptor.security.protocol", sslSecurityProtocol);
+            props.put("confluent.monitoring.interceptor.ssl.truststore.location", sslTruststoreLocation);
+            props.put("confluent.monitoring.interceptor.ssl.truststore.password", sslTruststorePassword);
+        }
+    }
+
+```
