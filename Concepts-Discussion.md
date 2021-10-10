@@ -865,7 +865,7 @@ Column-oriented databases: cassandra(AP), Hbase(CP)
 
 Graph DB: Use cases include fraud detection, social networks, and knowledge graphs.
 
-Cassandra:
+## **Cassandra:**
 
 https://pramodshehan.medium.com/cassandra-architecture-fundamentals-cc617f12b957
 
@@ -908,14 +908,14 @@ Property File Snitch
 Dynamic Snitch
 Rack Inferring Snitch
 
-Replication strategy:
+**Replication strategy:**
 Simple Strategy:
 This strategy is for using single data center and one rack.
 
 Network Topology Strategy:
 When you are using multiple data centers , This is the replication strategy for replication. We can define how many replicas in each data centers.
 
-Hinted Handoff:
+**Hinted Handoff:**
 When a node becomes down or unresponsive, hinted handoff allows Cassandra to continue its write operation without any problems.
 when node is down, all the writes data which belongs to that down node key range are stored for a period of time.
 
@@ -968,14 +968,14 @@ By using blooom filter, we can avoid expensive I/O operations.
 There are corresponding bloom filers in memory per each SSTables.
 
 **Write consistency level**
-Any- a write must succeed on any available node.(Highest availability)
-One- a write must succeed on any node responsible for that row.(either primary or replica)
-Two- a write must succeed on two nodes.
-Quorum- a write must succeed on a quorum of replica nodes.
-quorum nodes = (replication factor/2) + 1
-Local Quorum- a write must succeed on a quorum of replica nodes in the same data center as the coordinator nodes.
-Each Quorum- a write must succeed on a quorum of replica nodes in all data centers.
-All- a write must succeed on all replica nodes.(Lowest availability)
+* Any- a write must succeed on any available node.(Highest availability)
+* One- a write must succeed on any node responsible for that row.(either primary or replica)
+* Two- a write must succeed on two nodes.
+* Quorum- a write must succeed on a quorum of replica nodes.
+* quorum nodes = (replication factor/2) + 1
+* Local Quorum- a write must succeed on a quorum of replica nodes in the same data center as the coordinator nodes.
+* Each Quorum- a write must succeed on a quorum of replica nodes in all data centers.
+* All- a write must succeed on all replica nodes.(Lowest availability)
 
 **Read consistency level**
 * One- reads from the closest node holding the data.
