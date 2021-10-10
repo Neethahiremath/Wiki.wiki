@@ -963,7 +963,8 @@ When doing compaction, all the tombstones are permanently removed.
 
 **Bloom Filter**
 Bloom filter is a data structure. It is used to test whether an element is a member of a set. False positive matches are possible and false negative are not. This is extremely very fast.
-Cassandra is using bloom filter to check whether requested partition key is available in any of the SSTables without reading existing data of SSTables. By using blooom filter, we can avoid expensive I/O operations.
+Cassandra is using bloom filter to check whether requested partition key is available in any of the SSTables without reading existing data of SSTables. 
+By using blooom filter, we can avoid expensive I/O operations.
 There are corresponding bloom filers in memory per each SSTables.
 
 **Write consistency level**
