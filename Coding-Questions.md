@@ -482,3 +482,98 @@ static boolean areAnagram(char[] str1,
 }
  
 ```
+
+implement stack using priority queue:
+
+```
+public class StackWithPriorityQueue {
+
+     class Node{
+        private Integer id;
+        private int value;
+        public Node(int id,int value){
+            this.id=id;
+            this.value=value;
+        }
+    }
+    PriorityQueue<Node> pq;
+    int count;
+
+    public StackWithPriorityQueue(int initialCapacity,int count){
+
+        pq=new PriorityQueue<Node>(initialCapacity,(c1,c2)->c1.id.compareTo(c2.id));;
+        this.count=count;
+    }
+
+    public void push(int ele){
+        count--;
+
+        pq.add(new Node(count,ele));
+    }
+
+    int pop(){
+        if(pq.isEmpty()){
+            System.out.println("Stack is empty");
+            return -1;
+
+        }
+        Node node=pq.poll();
+        return node.value;
+
+    }
+    int peek(){
+        Node node=pq.peek();
+        return node.value;
+    }
+    void printPQ(){
+        pq.stream().forEach(
+                p->
+                        System.out.println(p.id+" "+p.value)
+        );
+    }
+    public static void main(String[] args) {
+
+//
+//        System.out.println("=====================");
+        StackWithPriorityQueue stack=new StackWithPriorityQueue(10,6);
+        stack.push(10);
+        stack.push(20);
+        stack.push(110);
+        stack.push(12);
+        stack.push(11);
+        stack.push(21);
+
+        stack.printPQ();
+//        System.out.println("===============");
+//        System.out.println(stack.peek());
+//        stack.pop();
+//        //stack.pop();
+//        System.out.println(stack.peek());
+//        System.out.println("================");
+//
+//        PriorityQueue<Integer> pqs=new PriorityQueue<>();
+//        pqs.offer(10);
+//        pqs.offer(20);
+//        pqs.offer(5);
+//        System.out.println(pqs);
+//        System.out.println(pqs.peek());
+//        System.out.println(pqs.poll());
+//        System.out.println(pqs.peek());
+//
+
+
+//        PriorityQueue<Integer> pqs=new PriorityQueue<>(5,(c1,c2)-> -c1.compareTo(c2));
+//        pqs.offer(10);
+//        pqs.offer(5);
+//        pqs.offer(7);
+//        pqs.offer(3);
+//        pqs.offer(2);
+//
+//        for(int i=0;i<5;i++){
+//            System.out.println(pqs.poll());
+//        }
+
+    }
+}
+
+```
