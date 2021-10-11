@@ -14,4 +14,66 @@
 https://www.educative.io/edpresso/fail-fast-vs-fail-safe-iterators-in-java?aid=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=edpresso-dynamic&utm_term=&utm_campaign=Dynamic+-+Edpresso&utm_source=adwords&utm_medium=ppc&hsa_acc=5451446008&hsa_cam=8092184362&hsa_grp=86276435689&hsa_ad=397226000870&hsa_src=g&hsa_tgt=dsa-837376625453&hsa_kw=&hsa_mt=b&hsa_net=adwords&hsa_ver=3&gclid=Cj0KCQjwwY-LBhD6ARIsACvT72M4g64SADPPSXdpG13FGiFC8Lir9hkAi3Wrj9vq4_tfWTMx86R4txYaAsNUEALw_wcB
 
 
+Different blocks and their order of execution in Java Class
 
+Static Block
+Init Block(Anonymous Block)
+Constructor
+
+
+```
+
+public class test1 {
+
+    {
+        System.out.println("parent Inside Ananymous Block");
+    }
+
+    static {
+        System.out.println("parent Inside Static Block");
+    }
+
+    test1() {
+        System.out.println("parent Inside Constructor of Class");
+    }
+}
+
+public class test extends test1{
+
+    {
+        System.out.println("child Inside Ananymous Block");
+    }
+
+    /*
+     * Now Creating the Static Block in Class
+     */
+    static {
+        System.out.println("child Inside Static Block");
+    }
+
+    /*
+     * Here Creating the Constructor of Class
+     */
+    test() {
+        System.out.println("child Inside Constructor of Class");
+    }
+
+    public static void main(String[] args) {
+test obj = new test();
+
+
+    }
+}
+
+```
+
+output:
+
+```
+parent Inside Static Block
+child Inside Static Block
+parent Inside Ananymous Block
+parent Inside Constructor of Class
+child Inside Ananymous Block
+child Inside Constructor of Class
+```
