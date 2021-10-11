@@ -77,3 +77,29 @@ parent Inside Constructor of Class
 child Inside Ananymous Block
 child Inside Constructor of Class
 ```
+
+Comparable and Comparator both are interface:
+
+class should implement comparable and override comapreTo -> this takes single parameter and compare with "this"
+class should implement Comparator and override compare -> takes two parameter
+
+priority Queue:
+
+use poll or peek to see the data in sorted form. if you use object, use the comparator
+
+```
+public static void main(String[] args) {
+
+    PriorityQueue<Integer> ob = new PriorityQueue<>(10, Integer::compareTo);
+
+    ob.add(8);
+    ob.add(5);
+    ob.add(3);
+
+    while (ob.iterator().hasNext()) {
+      System.out.print(ob.poll());
+    }
+  }
+
+```
+
