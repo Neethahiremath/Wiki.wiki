@@ -1,0 +1,17 @@
+**Class can be made immutable:**
+
+* Make your class final, so that no other classes can extend it.
+
+* Make all your fields final, so that they’re initialised only once inside the constructor and never modified afterward.
+* Don’t expose setter methods.
+* When exposing methods which modify the state of the class, you must always return a new instance of the class.
+* If the class holds a mutable object:
+    * Inside the constructor, make sure to use a clone copy of the passed argument and never set your mutable field to the real instance passed through constructor, this is to prevent the clients who pass the object from modifying it afterwards.
+    * Make sure to always return a clone copy of the field and never return the real object instance.
+
+**Fail Fast and Fail safe:**
+
+https://www.educative.io/edpresso/fail-fast-vs-fail-safe-iterators-in-java?aid=5082902844932096&utm_source=google&utm_medium=cpc&utm_campaign=edpresso-dynamic&utm_term=&utm_campaign=Dynamic+-+Edpresso&utm_source=adwords&utm_medium=ppc&hsa_acc=5451446008&hsa_cam=8092184362&hsa_grp=86276435689&hsa_ad=397226000870&hsa_src=g&hsa_tgt=dsa-837376625453&hsa_kw=&hsa_mt=b&hsa_net=adwords&hsa_ver=3&gclid=Cj0KCQjwwY-LBhD6ARIsACvT72M4g64SADPPSXdpG13FGiFC8Lir9hkAi3Wrj9vq4_tfWTMx86R4txYaAsNUEALw_wcB
+
+
+
