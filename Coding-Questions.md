@@ -533,8 +533,8 @@ public class StackWithPriorityQueue {
     }
     public static void main(String[] args) {
 
-//
-//        System.out.println("=====================");
+
+        System.out.println("=====================");
         StackWithPriorityQueue stack=new StackWithPriorityQueue(10,6);
         stack.push(10);
         stack.push(20);
@@ -544,34 +544,34 @@ public class StackWithPriorityQueue {
         stack.push(21);
 
         stack.printPQ();
-//        System.out.println("===============");
-//        System.out.println(stack.peek());
-//        stack.pop();
-//        //stack.pop();
-//        System.out.println(stack.peek());
-//        System.out.println("================");
-//
-//        PriorityQueue<Integer> pqs=new PriorityQueue<>();
-//        pqs.offer(10);
-//        pqs.offer(20);
-//        pqs.offer(5);
-//        System.out.println(pqs);
-//        System.out.println(pqs.peek());
-//        System.out.println(pqs.poll());
-//        System.out.println(pqs.peek());
-//
+        System.out.println("===============");
+        System.out.println(stack.peek());
+        stack.pop();
+        //stack.pop();
+        System.out.println(stack.peek());
+        System.out.println("================");
+
+        PriorityQueue<Integer> pqs=new PriorityQueue<>();
+        pqs.offer(10);
+        pqs.offer(20);
+        pqs.offer(5);
+        System.out.println(pqs);
+        System.out.println(pqs.peek());
+        System.out.println(pqs.poll());
+       System.out.println(pqs.peek());
 
 
-//        PriorityQueue<Integer> pqs=new PriorityQueue<>(5,(c1,c2)-> -c1.compareTo(c2));
-//        pqs.offer(10);
-//        pqs.offer(5);
-//        pqs.offer(7);
-//        pqs.offer(3);
-//        pqs.offer(2);
-//
-//        for(int i=0;i<5;i++){
-//            System.out.println(pqs.poll());
-//        }
+
+        PriorityQueue<Integer> pqs=new PriorityQueue<>(5,(c1,c2)-> -c1.compareTo(c2));
+        pqs.offer(10);
+        pqs.offer(5);
+        pqs.offer(7);
+        pqs.offer(3);
+        pqs.offer(2);
+
+        for(int i=0;i<5;i++){
+            System.out.println(pqs.poll());
+        }
 
     }
 }
