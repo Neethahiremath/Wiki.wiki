@@ -99,6 +99,10 @@ https://www.geeksforgeeks.org/order-execution-initialization-blocks-constructors
 * K8 and cloud
 * different deployment modules we have in k8
 * ex: blue green, recreate, ramped, A/B testing
+**Kubernetes deployment strategies**
+recreate: terminate the old version and release the new one.
+ramped: release a new version on a rolling update fashion, one after the other.
+blue/green: release a new version alongside the old version then switch traffic
 
 **accolite and wission**
 
