@@ -31,5 +31,5 @@ we use ReloadablePropertySource for this along with PeriodicReloadingTrigger
 
 refer this https://github.com/Neethahiremath/dynamicpropertyloader for loading the value dynamically and assign to the attributes.
 
-
+alternative is using the k8 config in bootstrap.yml 
 
