@@ -155,7 +155,7 @@ public class Scheduler {
   }
 
   @Scheduled(cron = "0 */15 * * * *", zone = "est")
-  public JobExecution launchAssortmentFeedJob()
+  public JobExecution launchJob()
       throws JobExecutionAlreadyRunningException, JobRestartException,
           JobInstanceAlreadyCompleteException, JobParametersInvalidException {
 
