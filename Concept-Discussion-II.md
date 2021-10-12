@@ -213,33 +213,7 @@ each pod have IP address and they can interact with each other (diff pod)
 if pod dies, new will be replaced and it gets new IP address. this will create issue if IP is hard coded, service is introduced. this will have permanent IP and load balance URL that can be used to communicate between the pods.
 container inside pod will be handled by k8 without our intervention. if container dies it gets automatically restarted.
 
-prometheus:
 
-```
-management:
-    endpoints:
-        web:
-            base-path: /actuator
-            exposure:
-                include: ["configprops", "env", "metrics", "prometheus", "health", "info", "threaddump"]
-    info:
-        git:
-            mode: full
-    metrics:
-        enabled: true
-        export:
-            prometheus:
-                enabled: true
-        web:
-            server:
-                auto-time-requests: false
-        distribution:
-            percentiles:
-                all: 0.9, 0.95, 0.99
-    prometheus:
-        enabled: true
-
-```
 auto configure data from k8 maps:
 
 ```
@@ -270,3 +244,43 @@ spring:
 ```
 
 property that is annotated with @ConfigurationProperties()
+
+prometheus:
+
+https://www.youtube.com/watch?v=h4Sl21AKiDg
+
+```
+management:
+    endpoints:
+        web:
+            base-path: /actuator
+            exposure:
+                include: ["configprops", "env", "metrics", "prometheus", "health", "info", "threaddump"]
+    info:
+        git:
+            mode: full
+    metrics:
+        enabled: true
+        export:
+            prometheus:
+                enabled: true
+        web:
+            server:
+                auto-time-requests: false
+        distribution:
+            percentiles:
+                all: 0.9, 0.95, 0.99
+    prometheus:
+        enabled: true
+
+```
+
+prometheus server consist of 3 things:
+Data Retrieval workers pulls metrics data 
+store data in time series DB
+accepts the promQL queries and give the results.
+
+human readable format of TYPE and HELP
+TYPE -> counter, gauge and histogram
+
+when we expose /metrics data that might not be in the proper format which data retrieval workers read. you can use the exporters that will read the data from /metrics and expose own set of /metrics that can be directly read by workers.
