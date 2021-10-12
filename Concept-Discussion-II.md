@@ -157,3 +157,40 @@ forkJoinPool:
 
 linkedHashMap use doublyLinkedList for maintaining the order.
 
+Docker:
+
+```
+
+FROM (base jdk image path)
+
+
+WORKDIR /app
+
+# The application's jar file
+#The application's jar file
+ARG microServName
+ARG version
+ARG packaging
+
+ARG JAR_FILE=target/${microServName}-${version}.${packaging}
+
+# Add the application's jar to the container
+ADD ${JAR_FILE} inventory-reservation-service.jar
+
+
+COPY src/main/resources/folder/* /app/folder/dev/
+
+
+RUN apk update && apk add libc6-compat
+
+RUN adduser -u 10001 -S eihadm
+RUN chown -R 10001 /app/
+
+
+USER 10001
+
+EXPOSE 8080
+
+ENTRYPOINT java -jar -Djava.security.egd=file:/dev/./urandom /app/service.jar
+
+```
