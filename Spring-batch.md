@@ -137,3 +137,40 @@ public static void main(String[] args) throws JobExecutionAlreadyRunningExceptio
 		
 	}
 ```
+
+```
+
+
+@Slf4j
+@Component
+public class Scheduler {
+
+  private final Job batch;
+  private final JobLauncher jobLauncher;
+
+  @Autowired
+  public Scheduler(Job batch, JobLauncher jobLauncher) {
+    this.batch = batch;
+    this.jobLauncher = jobLauncher;
+  }
+
+  @Scheduled(cron = "0 */15 * * * *", zone = "est")
+  public JobExecution launchAssortmentFeedJob()
+      throws JobExecutionAlreadyRunningException, JobRestartException,
+          JobInstanceAlreadyCompleteException, JobParametersInvalidException {
+
+    JobParameters jobTime =
+        new JobParametersBuilder()
+            .addString("jobName", JOB_NAME)
+            .addLong("JobTime", System.currentTimeMillis())
+            .toJobParameters();
+    JobExecution jobExecution = jobLauncher.run(batch, jobTime);
+    log.info(
+        " job ran with jobName {} . Execution status {}",
+        JOB_NAME,
+        jobExecution.getExitStatus().getExitDescription());
+    return jobExecution;
+  }
+}
+
+```
