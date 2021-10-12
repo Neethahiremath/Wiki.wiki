@@ -278,9 +278,13 @@ management:
 prometheus server consist of 3 things:
 Data Retrieval workers pulls metrics data 
 store data in time series DB
-accepts the promQL queries and give the results.
+accepts the promQL queries and give the results.-> used by UI, grafana
 
 human readable format of TYPE and HELP
 TYPE -> counter, gauge and histogram
 
 when we expose /metrics data that might not be in the proper format which data retrieval workers read. you can use the exporters that will read the data from /metrics and expose own set of /metrics that can be directly read by workers.
+
+OUT OF MEMORY:
+
+
