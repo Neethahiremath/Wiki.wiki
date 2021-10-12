@@ -285,6 +285,3 @@ TYPE -> counter, gauge and histogram
 
 when we expose /metrics data that might not be in the proper format which data retrieval workers read. you can use the exporters that will read the data from /metrics and expose own set of /metrics that can be directly read by workers.
 
-OUT OF MEMORY:
-
-
