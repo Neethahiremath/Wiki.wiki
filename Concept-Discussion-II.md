@@ -240,4 +240,33 @@ management:
         enabled: true
 
 ```
+auto configure data from k8 maps:
 
+```
+ <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-kubernetes-config</artifactId>
+        </dependency>
+
+
+in bootstrap.yml
+
+spring:
+    application:
+        name: service
+    profiles:
+        include: kubernetes
+    cloud:
+        kubernetes:
+            config:
+                enabled: true
+                namespace: ns
+                sources:
+                    - name: configmap
+            reload:
+                enabled: true
+                strategy: refresh
+
+```
+
+property that is annotated with @ConfigurationProperties()
