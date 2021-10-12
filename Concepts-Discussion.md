@@ -983,3 +983,11 @@ There are corresponding bloom filers in memory per each SSTables.
 * Local Quorum- return a result from a quorum of servers with the most recent timestamp for the data in the same data center as the coordinator node.
 * Each Quorum- return a result from a quorum of servers with the most recent timestamp in all data centers.
 * All- return a result from all replica nodes.
+
+OUT OF MEMORY: use heap dump, check for memory leaks, check tools like dynatrace etc..
+
+ELK works:
+
+apache lucene is full text matching.ELK created on top of it.fluent is installed on servers and configure to keeps polling the log file (it maintains the offset to store till where it is read) 
+data is sent to ELK. each project it creates index which is used in kibana to see data, alerts etc..
+logs are maintained 7 days
