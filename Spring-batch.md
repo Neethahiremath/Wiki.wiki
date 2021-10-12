@@ -177,7 +177,7 @@ public class Scheduler {
 
 tables:
 
-delete from batch_job_execution where job_execution_id =20;
-delete from batch_step_execution where job_execution_id =20;
-delete from batch_step_execution_context where step_execution_id =19;
-delete from batch_job_execution_context where job_execution_id =20;
+* delete from batch_job_execution where job_execution_id =20;
+* delete from batch_step_execution where job_execution_id =20;
+* delete from batch_step_execution_context where step_execution_id =19;
+* delete from batch_job_execution_context where job_execution_id =20;
