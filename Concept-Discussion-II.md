@@ -194,3 +194,22 @@ EXPOSE 8080
 ENTRYPOINT java -jar -Djava.security.egd=file:/dev/./urandom /app/service.jar
 
 ```
+
+Kubernetes:
+
+master slave architecture
+worker nodes having kubelet for communicating between k8 cluster
+
+master has below components:
+API server: entry point for (UI,CLI,API) request will be in YML or json format
+Controller manager: managing if any container goes down, restart 
+Scheduler: this schedules the container run in worker thread
+etcd: k8 current status and all the activities so that we can take backup
+worker thread and master connects with virtual network 
+
+pod: smallest unit like a virtual server contains multiple container inside 
+1 pod per application
+each pod have IP address and they can interact with each other (diff pod)
+if pod dies, new will be replaced and it gets new IP address. this will create issue if IP is hard coded, service is introduced. this will have permanent IP and load balance URL that can be used to communicate between the pods.
+container inside pod will be handled by k8 without our intervention. if container dies it gets automatically restarted.
+
