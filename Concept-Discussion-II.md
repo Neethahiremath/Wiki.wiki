@@ -103,3 +103,57 @@ public static void main(String[] args) {
 
 ```
 
+**Executor Services:**
+Java Thread Pool Framework
+
+https://pramodshehan.medium.com/executor-service-java-thread-pool-framework-d314b12ca043
+
+This is collection of threads on which task can be scheduled. Instead of creating new threads for each task, select a thread from the thread pool and execute that task.
+
+
+ThreadPoolExecutor is actual implementation of ThreadPool. You can create ThreadPoolExecutor from factory methods of Executor class.
+
+There are four factory methods of Executor class.
+* newFixedThreadPool
+* newCachedThreadPool
+* newSingleThreadedExecutor
+* newScheduledThreadPool
+
+When we create FixedThreadPool, it has fixed number of threads. In here we submit the tasks to exector. All the submitted tasks are stored in particular queue. This queue is thread safe(blocking queue). All the threads fetch tasks from the queue.
+If one thread is finished task, it fetch next task from the queue and execute it.
+
+If you need to schedule the task after certain delay, this is the thread pool for it.
+If you need a check security check, login check within every 10 seconds, we can use scheduled thread pool.
+There are three methods to schedule a task,
+schedule
+scheduleAtFixedRate
+scheduleAtFixedDelay
+
+Single Threaded Executor
+Here, only one thread is using in the thread pool. All the tasks are keeping in blocking queue.
+After finishing task, it fetch new task from the queue and execute it.
+
+https://medium.com/codex/executorservice-internal-working-in-java-7b286882f54e
+
+
+CorePoolSize
+MaximumPoolSize
+
+So the Rules when a new task arrives is:
+a. If fewer than CorePoolSize threads are running, the Executor always prefers creating a new thread rather than queuing.
+b. If CorePoolSize or more threads are running, the Executor always prefers queuing a request rather than creating a new thread.
+c. If a request cannot be queued, a new thread is created unless this would exceed maximumPoolSize, in which case, the task will be rejected.
+
+forkJoinPool:
+
+```
+
+@Bean(name = UtilityConstants.CUSTOM_THREADPOOL_NAME)
+	public ExecutorService forkJoinPool() {
+		return Executors.newWorkStealingPool(commonPoolSize);
+	}
+
+```
+
+linkedHashMap use doublyLinkedList for maintaining the order.
+
