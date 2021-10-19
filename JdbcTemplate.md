@@ -70,3 +70,5 @@ public class EntityRowMapper implements RowMapper<Entity> {
               .Id(resultSet.getString("id"))
                   .build();
     }
+
+https://www.netjstech.com/2016/11/insert-update-using-namedparameterjdbctemplate-spring.html
