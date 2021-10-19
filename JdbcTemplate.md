@@ -46,6 +46,7 @@ public class DaoImpl implements Dao {
         return namedParameterJdbcTemplate.query(SQL_FIND_IN, parameters, new EntityRowMapper());
     }
 
+```
  public void update(Employee employee) {
     // Adding params using MapSqlParameterSource class
     SqlParameterSource namedParameters = new MapSqlParameterSource().addValue("age", employee.getAge()).addValue("id", employee.getEmpId());
@@ -57,6 +58,7 @@ public class DaoImpl implements Dao {
     }
 
 }
+```
 
 create a EntityRowMapper 
 
