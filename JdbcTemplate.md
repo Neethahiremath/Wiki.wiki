@@ -26,6 +26,7 @@ public class DaoImpl implements Dao {
     private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
     private final String SQL_FIND = "select * from table where id = :id";
     private final String SQL_FIND_IN = "select * from table where id in (:ids)";
+ final String UPDATE_QUERY = "update employee set age = :age where id = :id";
 
     @Autowired
     public DaoImpl(NamedParameterJdbcTemplate jdbcTemplate) {
@@ -43,6 +44,16 @@ public class DaoImpl implements Dao {
     public List<Entity> findByList(List<String> ids) {
         SqlParameterSource parameters = new MapSqlParameterSource("ids", ids);
         return namedParameterJdbcTemplate.query(SQL_FIND_IN, parameters, new EntityRowMapper());
+    }
+
+ public void update(Employee employee) {
+    // Adding params using MapSqlParameterSource class
+    SqlParameterSource namedParameters = new MapSqlParameterSource().addValue("age", employee.getAge()).addValue("id", employee.getEmpId());
+    int status = namedJdbcTemplate.update(UPDATE_QUERY, namedParameters); 
+    if(status != 0){
+      System.out.println("Employee data updated for ID " + employee.getEmpId());
+    }else{
+      System.out.println("No Employee found with ID " + employee.getEmpId());
     }
 
 }
