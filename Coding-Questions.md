@@ -615,9 +615,9 @@ public class test {
 
 
 https://www.techiedelight.com/find-index-0-replaced-get-maximum-length-sequence-of-continuous-ones/
+code:
 
 ```
-
  int[] arr = new int[]{0, 0, 1, 0, 1, 1, 1, 0, 1, 1 };
     int counter=0,maxCount=0;
     int c =-1,p=-1;
