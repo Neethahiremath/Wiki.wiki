@@ -578,3 +578,37 @@ public class StackWithPriorityQueue {
 
 ```
 
+Trains arrival   = { 2.00, 2.10, 3.00, 3.20, 3.50, 5.00 }
+Trains departure = { 2.30, 3.40, 3.20, 4.30, 4.00, 5.20 } Find minimum platforms needed to avoid delay in the train arrival
+
+```
+
+public class test {
+
+  public static void main(String[] args) {
+
+    Double[] arrival = new Double[] {2.00, 2.10, 3.00, 3.20, 3.50, 5.00};
+    Double[] dep = new Double[] {2.30, 3.40, 3.20, 4.30, 4.00, 5.20};
+
+    int i = 0, j = 0;
+
+    int min = 0;
+    int minP = 0;
+    Arrays.sort(arrival);
+    Arrays.sort(dep);
+
+    while (i < arrival.length) {
+      if (arrival[i] < dep[j]) {
+        min++;
+        i++;
+        minP = Integer.max(min, minP);
+      } else {
+        min--;
+        j++;
+      }
+    }
+    System.out.print(minP);
+  }
+}
+
+```
