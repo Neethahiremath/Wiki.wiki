@@ -612,3 +612,7 @@ public class test {
 }
 
 ```
+
+
+https://www.techiedelight.com/find-index-0-replaced-get-maximum-length-sequence-of-continuous-ones/
+
