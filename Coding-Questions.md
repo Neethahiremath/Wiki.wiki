@@ -616,3 +616,28 @@ public class test {
 
 https://www.techiedelight.com/find-index-0-replaced-get-maximum-length-sequence-of-continuous-ones/
 
+```
+
+ int[] arr = new int[]{0, 0, 1, 0, 1, 1, 1, 0, 1, 1 };
+    int counter=0,maxCount=0;
+    int c =-1,p=-1;
+    for(int i=0;i<arr.length;i++)
+    {
+      if(arr[i]==1)
+      {
+        counter++;
+      }
+      else{
+        counter = i-p;
+        p=i;
+      }
+     if(counter>maxCount)
+     {
+       maxCount = counter;
+       c = p;
+     }
+
+    }
+    System.out.print(c);
+
+```
