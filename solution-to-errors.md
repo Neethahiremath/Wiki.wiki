@@ -11,7 +11,7 @@ at
 
 solution:
 
-this is because its trying to create schema in db, to avoid that, add h2 in memory db in pom and provide the below code 
+* this is because its trying to create schema in db, to avoid that, add h2 in memory db in pom and provide the below code 
 
 ```
 @Configuration
@@ -26,12 +26,12 @@ public class Configuration extends DefaultBatchConfigurer{
 }
 
 
-  batch:
+*   batch:
     job:
       enabled: false
 
 
- <dependency>
+*  <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
