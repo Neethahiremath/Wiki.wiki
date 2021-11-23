@@ -189,6 +189,8 @@ https://www.google.com/amp/s/www.geeksforgeeks.org/find-maximum-possible-stolen-
 * design tiny url system 
 * how hashMap works internally, wt is the initial capacity of hashMap and wt happens when it gets filled 
 * find the next greater element from same digit
+https://www.geeksforgeeks.org/find-next-greater-number-set-digits/
+
 * what is sql injection 
 * what is contribution to ur team 
 * https://www.google.com/amp/s/www.geeksforgeeks.org/find-next-greater-number-set-digits/amp/
