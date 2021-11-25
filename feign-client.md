@@ -50,3 +50,16 @@ use this client in service class or anywhere by @autowiring the Client class
 Client.testPost(Request.builder().build());
 
 ```
+
+if you want to pass the header to req(some header string ur looking at) fetch that string value from header and pass to client 
+
+```
+ private String getHttpHeaderValue(HttpHeaders headers) {
+        return headers.toSingleValueMap().get(X);
+    }
+  
+ @PostMapping(value = "/test")
+    Response test(@RequestBody Request request, @RequestHeader(name = "X") String headerValue);
+
+```
+
