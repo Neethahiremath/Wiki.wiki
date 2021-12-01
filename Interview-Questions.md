@@ -72,7 +72,7 @@ https://www.geeksforgeeks.org/order-execution-initialization-blocks-constructors
 * spring or spring boot  
 * difference between spring and spring boot 
 * how did spring solve the problem of ...
-* default thread cms with spring scheduler 
+* default thread cms with spring scheduler - 1 
 * what happened when u mark the method as @sheduler
 * how many threads will it assign for the job to execute 
 * default server cms with spring application
