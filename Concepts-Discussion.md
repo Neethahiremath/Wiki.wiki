@@ -624,6 +624,7 @@ Spring Life Cycle:
 
 https://reflectoring.io/spring-bean-lifecycle/
 
+types of spring scopes
 
 **Kafka:**
 
