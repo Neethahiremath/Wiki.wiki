@@ -593,6 +593,8 @@ function maxDepth(node)
 
 you can use level ordering for finding the height, by counting the level (add null to queue at each level) and if we get null increment the count 
 
+https://makeinjava.com/find-height-binary-tree-bfs-level-order-traversal-example/
+
 RestAPI maturity model :
 
 https://restfulapi.net/richardson-maturity-model/
