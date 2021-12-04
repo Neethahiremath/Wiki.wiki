@@ -630,6 +630,8 @@ types of spring scopes
 
 https://www.youtube.com/watch?v=kDx8hZhvCQ0
 
+https://www.youtube.com/watch?v=Ai4n_NcKLZQ&list=RDCMUC8OU1Tc1kxiI37uXBAbTX7A&index=6
+
 https://www.oreilly.com/library/view/kafka-the-definitive/9781491936153/ch04.html
 
 Kafka cluster->kafka broker->topic->partition > offset 
