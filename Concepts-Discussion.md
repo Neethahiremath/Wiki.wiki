@@ -11,7 +11,7 @@ https://www.geeksforgeeks.org/jvm-works-jvm-architecture/
 Reference count 
 Mark and sweep 
 Mark, sweep and compact
-Mark and copy 
+Mark and Copy Garbage Collector
 generation GC
 
 **Algorithm:**
@@ -22,6 +22,7 @@ single threaded and small heap size
 **parallel GC:**
 multiple threads
 default for java8
+also known as  Throughput collector
 
 **concurrent mark and sweep:**
 application pause is only with marking and sweeping 
