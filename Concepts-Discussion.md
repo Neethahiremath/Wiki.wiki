@@ -111,7 +111,7 @@ It is the most commonly used search algorithm in most of the libraries for searc
 Binary Search is also implemented in Java APIs in the Arrays.binarySearch method.
 
 
-**Searching:**
+**sorting:**
 
 **Selection sort:**
 
