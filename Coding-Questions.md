@@ -1,3 +1,10 @@
+linked list:
+
+https://afteracademy.com/blog/types-of-linked-list-and-operation-on-linked-list
+
+
+
+
 find missing number:
 
 https://www.geeksforgeeks.org/find-the-missing-number/
