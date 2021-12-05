@@ -155,6 +155,8 @@ forkJoinPool:
 
 ```
 
+https://www.geeksforgeeks.org/producer-consumer-solution-using-threads-java/
+
 linkedHashMap use doublyLinkedList for maintaining the order.
 
 Docker:
