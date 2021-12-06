@@ -2,8 +2,8 @@ linked list:
 
 https://afteracademy.com/blog/types-of-linked-list-and-operation-on-linked-list
 
-
-
+knights-tour-problem:
+https://www.geeksforgeeks.org/the-knights-tour-problem-backtracking-1/
 
 find missing number:
 
