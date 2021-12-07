@@ -44,7 +44,7 @@ this key is hashed using murmur3 algorithm.
 * kafka is which type as part of cap theorem.
 Kafka is a CA system: 
 
-* what is the threshold limit of data size, producer right to the topic 
+* what is the threshold limit of data size, producer right to the topic - 1MB
 
 * how spring will handle the circular dependency 
 
