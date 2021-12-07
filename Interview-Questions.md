@@ -304,28 +304,3 @@ additional:
 
 https://guides.codepath.com/compsci/Scheduling-Meeting-Rooms
 
-
-
-**Contact person called for interview:**
-
-* +916362613144 - sap labs and golds men 
-* +919535936522 - target 
-* +914524232341 - divya diocop company
-* +919573383186- saikrishna one trust 
-* +918067674000 - lowes
-* +918714278183- abhijit 
-* sabre - +918041888888
-* +919902826798 - HCL
-* +919573383186 - one trust 
-* +919945876497 -manu
-* +918882528325 - true caller guess
-* +919788786646 - exactly
-* +918042484288 - walmart
-* +919318353890 - true caller 
-* +917018849547 - bounce
-* +916363782935 - atlasian
-* +919972712899 - true caller
-* +918040819139 - wallmart
-* +919344283552 - amazon
-* +917397722408 -amazon
-* +919944064540 - accolite
