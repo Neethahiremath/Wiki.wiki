@@ -8,28 +8,28 @@
 
 * implement blocking queue 
 
-* if you create fixed thread pool how many blocking queues will be used
+* if you create fixed thread pool how many blocking queues will be used - 1 queue
 
-* which thread pool is used by servlet (spring boot)
+* which thread pool is used by servlet (spring boot) - forkjoinPool
 
 * If we are using JDK 8 then parallel GC is the default garbage collector.
 
 * interface and abstract class features in java8 
 
-* if you have 10 partitions , how many max no of consumers can you have in consumer group 
+* if you have 10 partitions , how many max no of consumers can you have in consumer group - 10
 
-* local QUORUM and QUORUM in cassandra
+* local QUORUM and QUORUM in cassandra - n/2+1 where n is replication factor
 
 * consistent hashing in cassandra, diff types of hashing its using and which is default
 this key is hashed using murmur3 algorithm.
 
-* write data where will it write first -> SS table and MEM table in cassandra
+* v node in cassandra - sub nodes within node to divide the hash ranges.
 
-* why compaction is required in cassandra
+* write data where will it write first -> SS table and MEM table in cassandra - MEM table
+
+* why compaction is required in cassandra - read time decrease and tombtones delete, multiple SS table combine to single based on recent timestamp. 
 
 * what are tombstones, what will happen when you perform delete operation in cassandra
-
-* how many partitions you can have in topic max ? 
 
 * cap theorem 
 
@@ -39,7 +39,7 @@ this key is hashed using murmur3 algorithm.
 
 * why java8 is called functional programming 
 
-* what is the rate messages are pushed and consumed in kafka
+* what is the rate messages are pushed and consumed in kafka - in application 2k per seconds.
 
 * kafka is which type as part of cap theorem.
 Kafka is a CA system: 
