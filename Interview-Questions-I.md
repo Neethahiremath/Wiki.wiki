@@ -21,6 +21,7 @@
 * local QUORUM and QUORUM in cassandra
 
 * consistent hashing in cassandra, diff types of hashing its using and which is default
+this key is hashed using murmur3 algorithm.
 
 * write data where will it write first -> SS table and MEM table in cassandra
 
