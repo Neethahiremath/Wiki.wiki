@@ -42,6 +42,7 @@ this key is hashed using murmur3 algorithm.
 * what is the rate messages are pushed and consumed in kafka
 
 * kafka is which type as part of cap theorem.
+Kafka is a CA system: 
 
 * what is the threshold limit of data size, producer right to the topic 
 
