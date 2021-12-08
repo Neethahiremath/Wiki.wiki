@@ -90,3 +90,31 @@ public class OverLoadingExample {
 }
 
 ```
+
+
+```
+
+public class OverRiddingExample
+
+ extends Animal{
+        @Override
+        public void display() {
+            System.out.print("hi");
+        }
+
+        public static void main(String[] args) {
+            Animal test = new Animal();
+            test.display();
+
+      /*      OverRiddingExample animal = new Animal();
+            animal.display();*/
+
+            OverRiddingExample animal1 = new OverRiddingExample();
+            animal1.display();
+
+            OverRiddingExample test1 = new OverRiddingExample();
+            test.display();
+        }
+    }
+
+```
