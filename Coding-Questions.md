@@ -958,3 +958,108 @@ public class ProducerAndConsumerProblem {
   }
 }
 ```
+
+linked list operations for -> singly linked list
+adding a node
+deleting a node
+searching a node
+ 
+```
+public class LinkedListOperations {
+
+  Node head;
+
+  static class Node {
+    int data;
+    Node next;
+
+    public Node(int data) {
+      this.data = data;
+    }
+  }
+
+  void pushBeginning(int val) {
+    Node node = new Node(val);
+    node.next = head;
+    head = node;
+  }
+
+  void pushEnd(int val) {
+
+    Node temp = head;
+    while (temp.next != null) {
+      temp = temp.next;
+    }
+
+    Node node = new Node(val);
+    temp.next = node;
+  }
+  
+  void delete(int val) {
+    Node temp = head;
+
+    if (temp.data == val) {
+      head = temp.next;
+    } else {
+      while (temp.next != null) {
+        if (temp.next.data == val) {
+          break;
+        }
+        temp = temp.next;
+      }
+      temp.next = temp.next.next;
+    }
+    }
+
+   void search(int val)
+  {
+    boolean flag = false;
+    Node temp = head;
+    while (temp!=null)
+    {
+      if(temp.data==val)
+      {
+        flag = true;
+        break;
+      }
+      temp = temp.next;
+    }
+
+    if(flag)
+      System.out.println("Element is present in the list at the position : " + val);
+    else
+      System.out.println("Element is not present in the list");
+  }
+
+  void print() {
+
+    Node temp = head;
+    while (temp != null) {
+      System.out.print(temp.data + " ");
+      temp = temp.next;
+    }
+  }
+
+  public static void main(String[] args) {
+
+    LinkedListOperations linkedList = new LinkedListOperations();
+
+    linkedList.pushBeginning(9);
+    linkedList.pushBeginning(8);
+    linkedList.pushBeginning(6);
+
+    linkedList.pushEnd(9);
+    linkedList.pushEnd(8);
+    linkedList.pushEnd(6);
+
+    linkedList.search(6);
+
+    System.out.printf("*********");
+    linkedList.print();
+
+    System.out.printf("*********");
+    linkedList.delete(8);
+
+    linkedList.print();
+  }
+```
