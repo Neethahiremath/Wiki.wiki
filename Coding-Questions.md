@@ -339,51 +339,63 @@ https://www.techiedelight.com/print-top-view-binary-tree/
 
 
 ```
-
-static void topView( Node root)
-{
-    // Base case
-    if (root == null) {
-        return;
-    }
+class BinaryTree {
+    Node root;
  
-    // Take a temporary node
-    Node temp = null;
+    public BinaryTree() { root = null; }
  
-    // Queue to do BFS
-    Queue<Pair > q =  new LinkedList<Pair>();
+    // function should print the topView of
+    // the binary tree
+    private void TopView(Node root)
+    {
+        class QueueObj {
+            Node node;
+            int hd;
  
-    // map to store node at each vartical distance
-    Map<Integer, Integer> mp = new TreeMap<Integer, Integer>();
+            QueueObj(Node node, int hd)
+            {
+                this.node = node;
+                this.hd = hd;
+            }
+        }
+        Queue<QueueObj> q = new LinkedList<QueueObj>();
+        Map<Integer, Node> topViewMap
+            = new TreeMap<Integer, Node>();
  
-    q.add(new Pair( root, 0 ));
- 
-    // BFS
-    while (q.size()>0) {
- 
-        temp = q.peek().first;
-        int d = q.peek().second;
-        q.remove();
- 
-        // If any node is not at that vertical distance
-        // just insert that node in map and print it
-        if (mp.get(d) == null) {mp.put(d, temp.data);
+        if (root == null) {
+            return;
+        }
+        else {
+            q.add(new QueueObj(root, 0));
         }
  
-        // Continue for left node
-        if (temp.left!=null) {
-            q.add(new Pair( temp.left, d - 1 ));
-        }
+        System.out.println(
+            "The top view of the tree is : ");
  
-        // Continue for right node
-        if (temp.right!=null) {
-            q.add(new Pair( temp.right, d + 1 ));
+        // count function returns 1 if the container
+        // contains an element whose key is equivalent
+        // to hd, or returns zero otherwise.
+        while (!q.isEmpty()) {
+            QueueObj tmpNode = q.poll();
+            if (!topViewMap.containsKey(tmpNode.hd)) {
+                topViewMap.put(tmpNode.hd, tmpNode.node);
+            }
+ 
+            if (tmpNode.node.left != null) {
+                q.add(new QueueObj(tmpNode.node.left,
+                                   tmpNode.hd - 1));
+            }
+            if (tmpNode.node.right != null) {
+                q.add(new QueueObj(tmpNode.node.right,
+                                   tmpNode.hd + 1));
+            }
+        }
+        for (Entry<Integer, Node> entry :
+             topViewMap.entrySet()) {
+            System.out.print(entry.getValue().data);
         }
     }
-    for(Integer data:mp.values()){
-       System.out.print( data + " ");
-    }
-}
+ 
 
 
 ```
