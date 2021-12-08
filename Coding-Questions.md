@@ -810,12 +810,10 @@ public class IlleterateVillage {
 }
 
 ```
-
+given list of meeting rooms
 Find the minimum meeting rooms required for meeting timing given below 
 
 ```
-
-
 public class MeetingRoomOrTrainDepartureProblem {
 
   public static void main(String[] args) {
@@ -855,13 +853,11 @@ public class MeetingRoomOrTrainDepartureProblem {
     System.out.print(max);
   }
 }
-
 ```
-
+given list of meeting rooms
 find the max meetings that can be attended in a single meeting room 
 
 ```
-
 public class MaxMeetingInRoomProblem {
 
   // maximum meeting that can be conduct in a single room or maximum meetings you can attend or max trains come to plateform without collision
@@ -887,6 +883,78 @@ public class MaxMeetingInRoomProblem {
     System.out.print(count);
   }
 }
+```
+
+write a code for consumer and producer problem:
 
 ```
 
+public class ProducerAndConsumerProblem {
+  LinkedList<Integer> store = new LinkedList<>();
+  Integer capacity = 2;
+  int val = 0;
+
+  void producer() throws InterruptedException {
+
+    while (true) {
+      synchronized (this) {
+        while (store.size() == capacity) wait();
+
+        store.add(val++);
+        System.out.print("producer running" + val);
+
+        notify();
+
+        sleep(500);
+      }
+    }
+  }
+
+  void consumer() throws InterruptedException {
+    while (true) {
+      synchronized (this) {
+        while (store.size() == 0) {
+          wait();
+        }
+
+        Integer val = store.removeFirst();
+        System.out.printf("consumer running" + val);
+
+        notify();
+
+        sleep(500);
+      }
+    }
+  }
+
+  public static void main(String[] args) throws InterruptedException {
+    ProducerAndConsumerProblem obj = new ProducerAndConsumerProblem();
+
+    Thread thread1 =
+        new Thread(
+            () -> {
+              try {
+                obj.producer();
+              } catch (InterruptedException e) {
+                e.printStackTrace();
+              }
+            });
+
+    Thread thread2 =
+        new Thread(
+            () -> {
+              try {
+                obj.consumer();
+              } catch (InterruptedException e) {
+                e.printStackTrace();
+              }
+            });
+
+    thread1.start();
+    thread2.start();
+
+    thread1.join();
+    thread2.join();
+  }
+}
+```
