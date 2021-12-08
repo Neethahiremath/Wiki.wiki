@@ -714,3 +714,179 @@ DFS graph:
 
 https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/
 
+There are n villages, and k schools. village is said to be educated if it has a school or connected to school with less than or equal to distance of 2 
+
+print all uneducated villages that are not connected 
+
+
+```
+package com.interview;
+
+import java.util.*;
+
+public class IlleterateVillage {
+
+    private static LinkedList<Integer> adj[];
+    private static int N;
+
+    public IlleterateVillage(int N) {
+        adj = new LinkedList[N];
+        for (int i = 0; i < N; i++) {
+            adj[i] = new LinkedList<>();
+
+        }
+
+        this.N = N;
+    }
+
+
+    private static void addAdjects(Integer src, Integer dest) {
+
+        adj[src].push(dest);
+        adj[dest].push(src);
+    }
+
+
+    public static void main(String[] args) {
+
+
+        IlleterateVillage illeterateVillage = new IlleterateVillage(7);
+        addAdjects(1, 3);
+        addAdjects(3, 4);
+        addAdjects(4, 5);
+        addAdjects(2, 4);
+        addAdjects(5, 6);
+
+
+        final int D = 2;
+        int[] literate = {1, 2};
+        for (Integer i : literate) {
+            bfs(i, D);
+        }
+
+        for (int i = 1; i <= N; i++) {
+
+            if (!visitedEle.contains(i)) {
+                System.out.print(i + " ");
+            }
+        }
+
+    }
+
+    private static Set<Integer> visitedEle = new HashSet<>();
+
+    private static void bfs(int src, int D) {
+        boolean[] visited = new boolean[N];
+
+        visited[src] = true;
+        visitedEle.add(src);
+
+        Queue<Integer> queue = new LinkedList<>();
+        queue.add(src);
+        int counter = 0;
+        while (!queue.isEmpty()) {
+
+            if (counter == D) {
+                break;
+            }
+
+            int ele = queue.poll();
+
+            Iterator<Integer> itr = adj[ele].listIterator();
+            while (itr.hasNext()) {
+
+                int value = itr.next();
+                if (!visited[value]) {
+                    visited[value] = true;
+                    visitedEle.add(value);
+                    queue.add(value);
+
+                }
+
+            }
+            counter++;
+        }
+    }
+}
+
+```
+
+Find the minimum meeting rooms required for meeting timing given below 
+
+```
+
+
+public class MeetingRoomOrTrainDepartureProblem {
+
+  public static void main(String[] args) {
+
+    // maximum meeting rooms required or maximum platform required for trains
+
+    Integer[][] arr = {{900, 930}, {700, 900}, {800, 1000}, {940, 1000}, {1010, 1030}};
+
+    int[] startArr = new int[arr.length];
+    int[] endArr = new int[arr.length];
+
+    for (int i = 0; i < arr.length; i++) {
+      startArr[i] = arr[i][0];
+      endArr[i] = arr[i][1];
+    }
+
+    Arrays.sort(startArr);
+    Arrays.sort(endArr);
+
+    System.out.print(Arrays.toString(startArr));
+    System.out.print(Arrays.toString(endArr));
+
+    int i = 0;
+    int j = 0;
+    int count = 0;
+    int max = 0;
+    while (i < startArr.length) {
+      if (startArr[i] < endArr[j]) {
+        count++;
+        max = Math.max(max, count);
+        i++;
+      } else {
+        count--;
+        j++;
+      }
+    }
+    System.out.print(max);
+  }
+}
+
+```
+
+find the max meetings that can be attended in a single meeting room 
+
+```
+
+public class MaxMeetingInRoomProblem {
+
+  // maximum meeting that can be conduct in a single room or maximum meetings you can attend or max trains come to plateform without collision
+
+  public static void main(String[] args) {
+    Integer[][] arr = {{900, 930}, {700, 900}, {800, 1000}, {940, 1000}, {1010, 1030}};
+
+    Arrays.sort(arr, Comparator.comparingInt(a -> a[1]));
+
+    for (Integer[] val : arr) {
+      System.out.print(Arrays.toString(val));
+    }
+
+    int count = 1;
+    int lastTime = arr[0][1];
+
+    for (int i = 1; i < arr.length; i++) {
+      if (arr[i][0] >= lastTime) {
+        count++;
+        lastTime = arr[i][1];
+      }
+    }
+    System.out.print(count);
+  }
+}
+
+```
+
