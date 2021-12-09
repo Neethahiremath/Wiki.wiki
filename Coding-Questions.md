@@ -1063,3 +1063,173 @@ public class LinkedListOperations {
     linkedList.print();
   }
 ```
+
+https://www.geeksforgeeks.org/lowest-common-ancestor-binary-tree-set-1/
+
+https://www.geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-k-times/
+
+merge k sorted list 
+
+```
+public class MergeKLinkedList {
+
+  public static void printList(Node node) {
+
+    while (node != null) {
+      System.out.print(" "+node.data);
+      node = node.next;
+    }
+  }
+
+  // The main function to merge given `k` sorted linked lists.
+  // It takes array `lists` of size `k` and generates the sorted output
+  public static Node mergeKLists(Node[] lists) {
+
+    PriorityQueue<Node> queues = new PriorityQueue<>(Comparator.comparingInt(a -> a.data));
+
+    queues.addAll(Arrays.asList(lists).subList(0, lists.length));
+
+    Node head = null, last = null;
+
+    while (!queues.isEmpty()) {
+
+      Node temp = queues.poll();
+      if (head == null) {
+        head = temp;
+        last = temp;
+      } else {
+        last.next = temp;
+        last = temp;
+      }
+      if (temp.next != null) {
+        queues.add(temp.next);
+        last.next = null;
+        }
+    }
+    return head;
+  }
+
+  public static void main(String[] args) {
+
+    int k = 3; // total number of linked lists
+
+    // an array to store the head nodes of the linked lists
+    Node[] lists = new Node[k];
+
+    lists[0] = new Node(1);
+    lists[0].next = new Node(5);
+    lists[0].next.next = new Node(7);
+
+    lists[1] = new Node(2);
+    lists[1].next = new Node(3);
+    lists[1].next.next = new Node(6);
+    lists[1].next.next.next = new Node(9);
+
+    lists[2] = new Node(4);
+    lists[2].next = new Node(8);
+    lists[2].next.next = new Node(10);
+
+    // Merge all lists into one
+    Node head = mergeKLists(lists);
+    printList(head);
+  }
+```
+
+buy and sell stock problem:
+
+```
+
+public class BestTimeToSellAndBuy {
+
+  public static void main(String[] args) {
+
+    Integer[] prices = new Integer[] {10, 15, 3, 12, 2, 9};
+
+    int min = Integer.MAX_VALUE;
+    int sell = 0;
+    int max = 0;
+
+    /*
+    for (int i = 0; i < prices.length - 1; i++) {
+      if (prices[i] < prices[i + 1]) min = Math.min(min, prices[i]);
+      if (prices[i + 1] > min) sell = Math.max(sell, prices[i + 1]);
+    }
+
+    System.out.print(Math.max(sell - min, 0));*/
+
+
+    /*for (Integer price : prices) {
+
+      if (price < min)
+        min = price;
+
+      else if (price - min > max) {
+        max = price - min;
+      }
+
+    }*/
+
+      for(int i =0;i<prices.length-1;i++)
+      {
+      min = Math.min(min,prices[i]);
+      max = Math.max(max, prices[i] - min);
+      }
+
+      System.out.print(max);
+
+    }
+  }
+```
+
+contain duplicates:
+
+```
+
+public class ContainDuplicate {
+
+  public static void main(String[] args) {
+
+    Integer[] array = new Integer[] {1, 3, 4, 2, 5};
+
+    boolean flag = false;
+    Set<Integer> store = new HashSet<>();
+
+    for (Integer integer : array) {
+      if (!store.contains(integer))
+        store.add(integer);
+      else {
+        flag = true;
+        break;
+      }
+    }
+
+    if (flag) System.out.print("Duplicates are present");
+    else {
+      System.out.print("Duplicates are not present");
+    }
+  }
+```
+
+fizz buzz problem 
+
+```
+public class FizzBuzzProblem {
+
+  public static void main(String[] args) {
+
+    for (int i = 1; i <= 100; i++) {
+
+      if (i % 3 == 0 && i % 5 == 0) {
+        System.out.printf("FizzBuzz ");
+      } else if (i % 3 == 0) {
+        System.out.printf("Fizz ");
+      } else if (i % 5 == 0) {
+        System.out.printf("Buzz ");
+      } else {
+        System.out.print(i + " ");
+      }
+    }
+  }
+}
+
+```
