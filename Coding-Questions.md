@@ -1270,3 +1270,62 @@ public class AnagramProblem {
   }
 }
 ```
+
+find loop in linkedList
+
+```
+
+public class FindLinkedListLoop {
+
+  static Node head;
+
+  public static void push(int new_data) {
+
+    Node new_node = new Node(new_data);
+
+    /* 3. Make next of new Node as head */
+    new_node.next = head;
+
+    /* 4. Move the head to point to new Node */
+    head = new_node;
+  }
+
+  public static boolean findLoop() {
+    Node slow = head;
+    Node fast = head;
+
+    while (fast != null && fast.next != null) {
+      if (slow == fast) return true;
+
+      slow = slow.next;
+      fast = fast.next.next;
+    }
+    return false;
+  }
+
+  public static void main(String[] args) {
+
+    // 1->2->3->4->5->6
+
+    push(3);
+    push(1);
+    push(3);
+    head.next.next.next = head.next;
+
+    Set<Node> store = new HashSet<>();
+    boolean flag = false;
+
+    Node temp = head;
+    while (temp != null) {
+      if (store.contains(temp)) {
+        flag = true;
+        break;
+      } else store.add(temp);
+    }
+
+    System.out.print(flag);
+
+    boolean loop = findLoop();
+    System.out.print(loop);
+  }
+```
