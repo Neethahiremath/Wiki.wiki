@@ -118,3 +118,28 @@ public class OverRiddingExample
     }
 
 ```
+
+paypall
+
+find the longest palindromic substring
+merge the k sorted linked list 
+
+oracle:
+
+buy and sell the stock
+wt is docker
+wt is k8 
+wt u understand by k8 for deployment 
+explain about projects
+wt is the process of development to deployment followed in your project.
+
+growOrange:
+
+find loop in linked-list
+wt is difference between horizontal and vertical scaling
+explain about transaction in RDBMS and how consistency is maintained
+wt u understand by distributed systems.
+how data will be distributed and wt are the challenges faced
+suppose you have a robort, trying to lift the rod, design how can u make the Robert to pick from center of the rod
+
+
