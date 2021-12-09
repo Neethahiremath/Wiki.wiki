@@ -1,3 +1,5 @@
+https://techinterviewhandbook.org/best-practice-questions/
+
 linked list:
 
 https://afteracademy.com/blog/types-of-linked-list-and-operation-on-linked-list
