@@ -1233,3 +1233,40 @@ public class FizzBuzzProblem {
 }
 
 ```
+
+anagram problem:
+
+```
+public class AnagramProblem {
+
+  public static void main(String[] args) {
+
+    String a = "anagram";
+    String b = "naram";
+
+    if (a.length() != b.length()) {
+
+      System.out.printf("not anagrams");
+
+    } else {
+      int[] array = new int[256];
+      boolean flag = true;
+
+      for (int i = 0; i < a.length(); i++) {
+        int ascii = a.charAt(i);
+        int as = b.charAt(i);
+        array[ascii] = array[ascii] + 1;
+        array[as] = array[as] - 1;
+      }
+
+      for (int i = 0; i < 256; i++) {
+        if (array[i] != 0) {
+          flag = false;
+          break;
+        }
+      }
+      if (flag) System.out.printf("anagrams");
+    }
+  }
+}
+```
