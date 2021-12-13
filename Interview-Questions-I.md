@@ -142,4 +142,49 @@ growOrange:
 * how data will be distributed and wt are the challenges faced
 * suppose you have a robort, trying to lift the rod, design how can u make the Robert to pick from center of the rod
 
+Blue global:
+
+what is static and dynamic polymorphism 
+what is composition, aggregation 
+what is default interface 
+how static methods are handled in interface 
+
+guess the output:
+
+```
+
+  public static void main(String[] args) {
+
+      List<String> list = new ArrayList<>();
+      
+      list.add("a");
+      list.add("b");
+      list.add("c");
+      list.add("d");
+
+      // if terminator is not used streams can be modified and it impact the original streams.
+      // only once we can fetch the data from streams, if we try to use it again  we get stream has already been operated upon or closed error
+
+      Stream<String> e1 = list.stream().filter(e -> e.equals("e"));
+      
+      list.add("e");
+      Optional<String> any = e1.findAny();
+      e1.findFirst();
+
+
+  }
+
+```
+
+what is dependency injection
+what are different scopes of beans
+what is difference between application scope and singleon bean 
+how hash map works internally 
+consider that we have a map with Employee object as key, employee has id and name as fields. 
+wt happens when we give same name 
+
+
+
+
+
 
