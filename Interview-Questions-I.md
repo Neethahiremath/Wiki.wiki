@@ -176,12 +176,16 @@ guess the output:
 
 ```
 
-what is dependency injection
-what are different scopes of beans
-what is difference between application scope and singleon bean 
-how hash map works internally 
-consider that we have a map with Employee object as key, employee has id and name as fields. 
-wt happens when we give same name 
+* what is dependency injection
+* what are different scopes of beans
+* what is difference between application scope and singleton bean 
+* how hash map works internally 
+* consider that we have a map with Employee object as key, employee has id and name as fields. 
+* what are the access modifiers for class : only for inner we can give private, for outer class when u declare private we get compile time error 
+
+add one to int array {1,2,3,4} out: {1,2,3,4,5}
+
+
 
 
 
