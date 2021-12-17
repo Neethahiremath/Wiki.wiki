@@ -1,0 +1,144 @@
+```
+package mix;
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Vector;
+
+public class NodeSubtreeRoot {
+
+  static class NodeTree {
+
+    public int id;
+    public NodeTree left;
+    public NodeTree right;
+
+    public NodeTree(int id) {
+      this.id = id;
+      this.left = null;
+      this.right = null;
+    }
+  }
+
+  public static Vector<Integer> removeNode(NodeTree root, int nodeToBeRemoved) {
+
+    Vector<Integer> result = new Vector<>();
+
+    Queue<NodeTree> queue = new LinkedList<>();
+
+    if (root == null) return null;
+
+    if (nodeToBeRemoved == root.id) {
+      addNonNullNodeToResultSet(root, result);
+      return result;
+    } else {
+
+      result.add(root.id);
+      //  queue.add(root);
+      //  searchDeleteNode(nodeToBeRemoved, result, queue);
+
+      // using preOrder Traversals
+      // NodeTree nodeTree = searchDeleteNodeWithPreOrder(nodeToBeRemoved, root);
+
+      // using InOrder
+      // NodeTree nodeTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root);
+
+      // using PostOrder
+      NodeTree nodeTree = searchDeleteNodeWithPostOrder(nodeToBeRemoved, root);
+
+      if (nodeTree != null) {
+        addNonNullNodeToResultSet(nodeTree, result);
+      }
+    }
+    return result;
+  }
+
+  private static void addNonNullNodeToResultSet(NodeTree root, Vector<Integer> result) {
+    if (root.left != null) result.add(root.left.id);
+    if (root.right != null) result.add(root.right.id);
+  }
+
+  // DFS Search preOrder
+  private static NodeTree searchDeleteNodeWithPreOrder(int nodeToBeRemoved, NodeTree root) {
+
+    if (root == null) return null;
+
+    if (root.id == nodeToBeRemoved) return root;
+
+    NodeTree leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.left);
+    if (leftTree == null) leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.right);
+
+    return leftTree;
+  }
+
+  // DFS Search InOrder
+  private static NodeTree searchDeleteNodeWithInOrder(int nodeToBeRemoved, NodeTree root) {
+
+    if (root == null) return null;
+
+    NodeTree leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.left);
+    if (root.id == nodeToBeRemoved) return root;
+    if (leftTree == null) leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.right);
+
+    return leftTree;
+  }
+
+  // DFS Search PostOrder
+  private static NodeTree searchDeleteNodeWithPostOrder(int nodeToBeRemoved, NodeTree root) {
+
+    if (root == null) return null;
+
+    NodeTree leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.left);
+
+    if (leftTree == null) leftTree = searchDeleteNodeWithInOrder(nodeToBeRemoved, root.right);
+
+    if (root.id == nodeToBeRemoved) return root;
+
+    return leftTree;
+  }
+
+  private static void searchDeleteNode(
+      int nodeToBeRemoved, Vector<Integer> result, Queue<NodeTree> queue) {
+    while (!queue.isEmpty()) {
+      NodeTree poll = queue.poll();
+      if (poll.id == nodeToBeRemoved) {
+        addNonNullNodeToResultSet(poll, result);
+        break;
+      }
+
+      if (poll.left != null) queue.add(poll.left);
+      if (poll.right != null) queue.add(poll.right);
+    }
+  }
+
+  static void levelOrder(NodeTree root) {
+    if (root == null) return;
+    Queue<NodeTree> n = new LinkedList<>();
+    n.add(root);
+    while (!n.isEmpty()) {
+      System.out.print(n.peek().id + " ");
+      if (n.peek().left != null) n.add(n.peek().left);
+      if (n.peek().right != null) n.add(n.peek().right);
+      n.remove();
+    }
+  }
+
+  public static void main(String[] args) {
+
+    NodeTree nodeTree = new NodeTree(1);
+    nodeTree.left = new NodeTree(2);
+    nodeTree.right = new NodeTree(3);
+    nodeTree.left.left = new NodeTree(4);
+    nodeTree.left.right = new NodeTree(5);
+    nodeTree.right.right = new NodeTree(6);
+    nodeTree.right.right.left = new NodeTree(7);
+
+    // levelOrder(nodeTree);
+
+    Vector<Integer> res = removeNode(nodeTree, 2);
+
+    System.out.print(res);
+  }
+}
+
+```
