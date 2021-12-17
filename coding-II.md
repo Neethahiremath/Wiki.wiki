@@ -1,3 +1,7 @@
+Given a binary tree with unique integer values.
+Return the vector of roots of subtrees formed after removing the given node.
+
+
 ```
 package mix;
 
