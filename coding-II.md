@@ -146,3 +146,7 @@ public class NodeSubtreeRoot {
 }
 
 ```
+
+sum tree:
+
+https://www.geeksforgeeks.org/convert-a-given-tree-to-sum-tree/
