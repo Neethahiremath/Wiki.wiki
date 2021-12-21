@@ -207,6 +207,23 @@ public int[] plusOne(int[] digits) {
 ```
 
 
+walmart:
+
+buy and sell stock any number of times
+https://www.geeksforgeeks.org/minimum-number-of-jumps-to-reach-end-of-a-given-array/
+
+Minaral tree:
+Design parking lot of 500 capacity
+
+Myntra:
+
+search a node in BST 
+Counting binary substrings
+
+SalesForce:
+
+
+Big Basket:
 
 
 
