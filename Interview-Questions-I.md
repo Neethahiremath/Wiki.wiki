@@ -1,6 +1,6 @@
 *  implement own hash code method without generating from IDE
 
-* can we have same hashcode for different objects - yes
+* can we have same hash code for different objects - yes
 
 * Difference between deep copy and shallow copy, implement with example
 
@@ -221,9 +221,18 @@ search a node in BST
 Counting binary substrings
 
 SalesForce:
-
+find the count of all possible subtrees whose sum is given
+find if linked-list is a palindrome 
 
 Big Basket:
+BST tree becomes skived, to avoid the situation balancing tree
+so write a algo for self balancing tree 
+
+AJIO:
+
+if you remove the connection of node, is it possible to get the subtree sum same, return true if yes else no 
+
+
 
 
 
