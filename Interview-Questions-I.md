@@ -209,26 +209,26 @@ public int[] plusOne(int[] digits) {
 
 walmart:
 
-buy and sell stock any number of times
-https://www.geeksforgeeks.org/minimum-number-of-jumps-to-reach-end-of-a-given-array/
+* buy and sell stock any number of times
+* https://www.geeksforgeeks.org/minimum-number-of-jumps-to-reach-end-of-a-given-array/
 
 Minaral tree:
 Design parking lot of 500 capacity
 
 Myntra:
 
-search a node in BST 
-Counting binary substrings
+* search a node in BST 
+* Counting binary substrings
 
 SalesForce:
-find the count of all possible subtrees whose sum is given
-find if linked-list is a palindrome 
-max sum in subarray
-find the longest sum array 
+* find the count of all possible subtrees whose sum is given
+* find if linked-list is a palindrome 
+* max sum in subarray
+* find the longest sum array 
 
 Big Basket:
-BST tree becomes skived, to avoid the situation balancing tree
-so write a algo for self balancing tree 
+* BST tree becomes skived, to avoid the situation balancing tree
+* so write a algo for self balancing tree 
 
 AJIO:
 
@@ -240,17 +240,17 @@ given a binary tree, target node and distance get all nodes with given distance
 
 Ring Central:
 
-merge 2 linkedlist 
-given metrix of sorted column and rows, search the integer
-difference between ArrayList<>() and linkedList<>()
-explain collections of java
-guess the output:
+* merge 2 linkedlist 
+* given metrix of sorted column and rows, search the integer
+* difference between ArrayList<>() and linkedList<>()
+* explain collections of java
+* guess the output:
 
 
 Falabela:
 
-remove duplicate employee name and id combination
-Two sum problem
-different type of functional interface and its uses
+* remove duplicate employee name and id combination
+* Two sum problem
+* different type of functional interface and its uses
 
 
