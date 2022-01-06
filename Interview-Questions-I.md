@@ -247,5 +247,10 @@ explain collections of java
 guess the output:
 
 
+Falabela:
+
+remove duplicate employee name and id combination
+Two sum problem
+different type of functional interface and its uses
 
 
