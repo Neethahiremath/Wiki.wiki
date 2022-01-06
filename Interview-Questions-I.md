@@ -223,6 +223,8 @@ Counting binary substrings
 SalesForce:
 find the count of all possible subtrees whose sum is given
 find if linked-list is a palindrome 
+max sum in subarray
+find the longest sum array 
 
 Big Basket:
 BST tree becomes skived, to avoid the situation balancing tree
@@ -232,7 +234,17 @@ AJIO:
 
 if you remove the connection of node, is it possible to get the subtree sum same, return true if yes else no 
 
+DP World:
 
+given a binary tree, target node and distance get all nodes with given distance
+
+Ring Central:
+
+merge 2 linkedlist 
+given metrix of sorted column and rows, search the integer
+difference between ArrayList<>() and linkedList<>()
+explain collections of java
+guess the output:
 
 
 
