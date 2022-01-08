@@ -150,3 +150,37 @@ public class NodeSubtreeRoot {
 sum tree:
 
 https://www.geeksforgeeks.org/convert-a-given-tree-to-sum-tree/
+
+
+Rotate array clock wise and anti clock wise n times 
+
+clock wise
+```
+swap(arr,0,arr.length-1-n);
+swap(arr,arr.length-n,arr.length-1);
+swap(arr,0,arr.length-1);
+
+```
+
+anti clock wise:
+
+```
+swap(arr,0,n-1);
+swap(arr,n,arr.length-1);
+swap(arr,0,arr.length-1);
+```
+
+common function swap 
+
+```
+static void swap(int[] arr,int low,int high){
+
+    while(low<high){
+        int temp=arr[low];
+        arr[low]=arr[high];
+        arr[high]=temp;
+        low++;
+        high--;
+    }
+}
+```
