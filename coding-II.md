@@ -212,3 +212,30 @@ private static int findMaxProduct(int[] A) {
 }
 
 ```
+
+max sum configuration
+
+```
+public static void main(String[] args) {
+    int[] arr={8,3,1,2};
+
+    int pivot=-1,maxEle=Integer.MIN_VALUE;
+
+    for(int i=0;i<arr.length-1;i++){
+
+        if(maxEle<arr[i]){
+            maxEle=arr[i];
+            pivot=i;
+        }
+    }
+
+    int diff=arr.length-1-pivot;
+
+    int sum=0;
+    for(int i=0;i<arr.length;i++){
+        sum+=arr[i]*((i+diff)%arr.length);
+    }
+
+    System.out.println(sum);
+
+```
