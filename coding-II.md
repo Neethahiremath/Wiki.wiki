@@ -184,3 +184,31 @@ static void swap(int[] arr,int low,int high){
     }
 }
 ```
+
+
+maximum product:
+
+```
+
+private static int findMaxProduct(int[] A) {
+
+    if(A.length==0){
+        return 0;
+    }
+
+    int maxEnding=A[0], minEnding=A[0];
+    int maxSoFar=A[0];
+
+    int max=-1,min=-1;
+    for(int i=1;i<A.length;i++){
+        max=A[i]*maxEnding;
+        min=A[i]*minEnding;
+        maxEnding=Integer.max(A[i],Integer.max(max,min));
+        minEnding=Integer.min(A[i],Integer.min(max,min));
+        maxSoFar=Integer.max(maxEnding,maxSoFar);
+    }
+
+    return maxSoFar;
+}
+
+```
