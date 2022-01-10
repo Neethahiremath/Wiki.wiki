@@ -274,5 +274,6 @@ Nokia:
 * what is lamba expressions 
 * how is spring boot different from spring mvc
 * explain spring architecture 
+* how to connect database from spring boot application
 
 
