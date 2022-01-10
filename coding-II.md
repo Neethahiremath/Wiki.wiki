@@ -239,3 +239,50 @@ public static void main(String[] args) {
     System.out.println(sum);
 
 ```
+
+reverse a string words 
+
+```
+
+static void reverseWords(char[] ch){
+
+    stringRev(ch,0,ch.length-1);
+
+
+    int start=0,end;
+
+    while(true){
+
+        while(start<=ch.length-1 && ch[start]==' '){
+            start++;
+        }
+
+        if(start>ch.length-1)
+            break;
+
+        end=start+1;
+        while(end<=ch.length-1 && ch[end]!=' ')
+            end++;
+
+        stringRev(ch,start,end-1);
+        start=end;
+    }
+
+}
+
+static void stringRev(char[] str,int start,int end){
+
+
+    if(str==null||str.length<2)
+        return;
+
+    while(start<end){
+        char temp=str[start];
+        str[start]=str[end];
+        str[end]=temp;
+        start++;
+        end--;
+    }
+}
+
+```
