@@ -225,6 +225,17 @@ SalesForce:
 * find if linked-list is a palindrome 
 * max sum in subarray
 * find the longest sum array 
+* given binary tree join the adjusent nodes 
+
+```
+ex: 1
+   2 3
+4  5 6 7
+
+```
+
+join 1 to null and 2->3 3 to null 4->5->6->7->null 
+
 
 Big Basket:
 * BST tree becomes skived, to avoid the situation balancing tree
@@ -252,5 +263,16 @@ Falabela:
 * remove duplicate employee name and id combination
 * Two sum problem
 * different type of functional interface and its uses
+
+Nokia:
+
+* what is difference between hashmap and concurrent hashmap
+* different design patterns used in applications
+* code to sort the employee list with age
+* what are functional interface
+* what are new features in java8
+* what is lamba expressions 
+* how is spring boot different from spring mvc
+* explain spring architecture 
 
 
