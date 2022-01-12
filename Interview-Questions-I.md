@@ -276,4 +276,18 @@ Nokia:
 * explain spring architecture 
 * how to connect database from spring boot application
 
+Morgan:
+
+write a code for printing number divisible by 3,5,7,11, and avoid the multiple if else check
+git command for merging the multiple git commit to single commit
+what is stash 
+what is difference between git and GitHub
+what is difference between fetch and pull
+
+Helofiy:
+find the next palindrome number
+find the smallest subset which has n distinct number of integers
+check if brackets are proper without using extra space
+
+
 
