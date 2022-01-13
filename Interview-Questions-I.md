@@ -278,16 +278,24 @@ Nokia:
 
 Morgan:
 
-write a code for printing number divisible by 3,5,7,11, and avoid the multiple if else check
-git command for merging the multiple git commit to single commit
-what is stash 
-what is difference between git and GitHub
-what is difference between fetch and pull
+* write a code for printing number divisible by 3,5,7,11, and avoid the multiple if else check
+* git command for merging the multiple git commit to single commit
+* what is stash 
+* what is difference between git and GitHub
+* what is difference between fetch and pull
 
 Helofiy:
-find the next palindrome number
-find the smallest subset which has n distinct number of integers
-check if brackets are proper without using extra space
+* find the next palindrome number
+* find the smallest subset which has n distinct number of integers
+* check if brackets are proper without using extra space
 
 
+VMWare:
+* find the smallest missing integer and also duplicate number without extra space.
+* sol: to find the duplicate number in an array, take the number and in its index, make the number negative and when you find the number already negative, than it means that the number is already available.
+
+* for smallest missing no : n*/n+1/2 is total natural number sum.find the missing by subtracting the total sum of from given integer array.
+
+* given two tree with left and right subtree, one tree having the name and another having the age. 
+* find the age of the member in family by matching the name passed in the request.
 
