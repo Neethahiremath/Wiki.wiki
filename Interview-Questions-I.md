@@ -278,3 +278,66 @@ VMWare:
 
 BlackBug:
 * implement  LFU cache 
+
+Target:
+
+* student heights in increasing order, print the range with frequency 
+
+152,156,158,162,168,172
+
+o/p:
+
+150 : 3
+160: 2
+170: 1 
+
+* time complexities -> what is the hierarchy for nlogn, O(n), logn 
+logn,o(n),nlogn
+
+modify the above scenario with solution of O(logn)
+
+American Express:
+
+* what is different between dynamo db and hash-map
+* what is difference between couch-base and cassandra 
+* what is internal architecture of couch-base 
+* design multiple Lift in a single building 
+* Kafka is synchronous or asynchronous 
+* how do you decide on partitions and concurrency - > decide based on performance test
+* what is CAP theorem and y partion tolerance is important
+* design patterns types:
+* difference between NOSQL and SQL
+* how will handle stale updates
+* what is eventual consistency 
+* write a code for longest consecutive integers
+
+
+FreshWorks:
+
+* what is rate limit and wt status code sent for this - 429
+* what is 507 - > insufficient storage 
+* explain promotes and what time series database is used by that 
+* how matrix are captured by spring and provided to Prometheus
+* what metric parameters are exposed by spring 
+* what is garbage collectors, how it knows we need to garbage collect
+* how are you scaling the application 
+* what are the matrix for operating system 
+* what k8 deployment strategies used and how it does the health check 
+* how spinner helps in deployment to cloud 
+* how will you manage sudden spike 
+* what if cpu is not high but response time is increasing ?
+* thread dump and heap dump
+* how will you fine tune the sql and why do u create index.
+* how does index work 
+
+
+
+
+
+
+
+
+
+
+
+
