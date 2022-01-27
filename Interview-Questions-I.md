@@ -295,6 +295,12 @@ o/p:
 logn,o(n),nlogn
 
 modify the above scenario with solution of O(logn)
+* implement the rate limitor
+* what is the tps for application
+* how jenkins build the image and how do you push the image to gcp
+* how do you see k8 logs 
+* how grafana gets the matrix
+
 
 American Express:
 
