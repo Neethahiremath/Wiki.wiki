@@ -314,6 +314,7 @@ American Express:
 * card winning problem 
 * Security for restEndPoints -> explain Oath 
 * couchbase query called as N1QL
+* two string tel if they are isomorphic 
 
 ```
 ```
@@ -336,6 +337,11 @@ FreshWorks:
 * thread dump and heap dump
 * how will you fine tune the sql and why do u create index.
 * how does index work 
+
+LendingTechnology:
+
+* https://www.geeksforgeeks.org/given-sorted-array-number-x-find-pair-array-whose-sum-closest-x/
+* merge two intervals
 
 
 
