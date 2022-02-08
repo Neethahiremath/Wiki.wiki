@@ -109,6 +109,9 @@ oracle:
 * wt u understand by k8 for deployment 
 * explain about projects
 * wt is the process of development to deployment followed in your project.
+* sliding window of k find the max element 
+https://www.geeksforgeeks.org/sliding-window-maximum-maximum-of-all-subarrays-of-size-k/
+* design Notification service 
 
 growOrange:
 
