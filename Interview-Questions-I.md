@@ -275,6 +275,7 @@ VMWare:
 
 * given two tree with left and right subtree, one tree having the name and another having the age. 
 * find the age of the member in family by matching the name passed in the request.
+* find the subArray with given sum
 
 BlackBug:
 * implement  LFU cache 
