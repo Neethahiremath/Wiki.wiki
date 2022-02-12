@@ -362,6 +362,18 @@ MFine:
 *. Buy and sell stock 1 time
 
 
+SAP:
+
+* write unit test case for scenario
+* write a custom functional interface
+* write a code for jpa repository 
+* why you choose couch-base db
+* what is difference between cassandra and couch-base
+* what are different design patterns 
+* if you need H2 db for test class and prd different db, than use spring profile 
+* what is the real time example for prototype scope 
+* what are different types of scope
+
 
 
 
