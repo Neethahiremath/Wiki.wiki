@@ -381,6 +381,7 @@ MakeMyTrip
 * given n number of array and k, find the k numbers with maximum frequency 
 * what you use for validation service
 * how are you managing exception handling 
+* how do you make a class immutable
 
 
 
