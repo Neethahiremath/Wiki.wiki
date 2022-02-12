@@ -373,6 +373,15 @@ SAP:
 * if you need H2 db for test class and prd different db, than use spring profile 
 * what is the real time example for prototype scope 
 * what are different types of scope
+* explain spring security 
+
+MakeMyTrip
+
+* MaxSubArray with equal number of as and bs
+* given n number of array and k, find the k numbers with maximum frequency 
+* what you use for validation service
+* how are you managing exception handling 
+
 
 
 
