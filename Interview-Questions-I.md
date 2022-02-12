@@ -382,6 +382,8 @@ MakeMyTrip
 * what you use for validation service
 * how are you managing exception handling 
 * how do you make a class immutable
+* how many consumers are there and how you handling auto scaling of consumers.
+
 
 
 
