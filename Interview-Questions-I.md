@@ -395,7 +395,6 @@ JPMorgan:
 *how is equals and hashcode
 * if you have list of lines for stock, how will you process them 
 ex: stock name, Buy/sell, qty, price 
-
 * if you want to execute 3 task first and than 4th task depend on previous task what needs to be used in java
 * explain multithreading in java
 
