@@ -374,6 +374,12 @@ SAP:
 * what is the real time example for prototype scope 
 * what are different types of scope
 * explain spring security 
+* design twitter high and low level design
+* coding standards
+* design patterns used in application
+* why SAP labs
+* what module did u design and implemented urself
+
 
 MakeMyTrip
 
