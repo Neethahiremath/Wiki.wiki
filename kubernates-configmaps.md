@@ -1,6 +1,6 @@
-we can store the application yml and related configuration files in kubernative config maps and make the application to read the properties from that maps.
+1. we can store the application yml and related configuration files in kubernative config maps and make the application to read the properties from that maps.
 
-we should have a script that loads the files to config maps, when running the application ex: in spinnaker you can specify the path and make it read from config map. 
+1. we should have a script that loads the files to config maps, when running the application ex: in spinnaker you can specify the path and make it read from config map. 
 
 ```
 
