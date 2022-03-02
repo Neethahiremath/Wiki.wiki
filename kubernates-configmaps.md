@@ -33,3 +33,75 @@ refer this https://github.com/Neethahiremath/dynamicpropertyloader for loading t
 
 alternative is using the k8 config in bootstrap.yml 
 
+k8 reload configMap:
+
+bootstrap.yml
+
+
+```
+
+spring:
+    application:
+        name: service
+    profiles:
+        include: kubernetes
+    cloud:
+        kubernetes:
+            config:
+                enabled: true
+                namespace: ns
+                sources:
+                    - name: svc-configmap
+            reload:
+                enabled: true
+                strategy: refresh
+
+management:
+    endpoint:
+        restart:
+            enabled: true
+        refresh:
+            enabled: true
+
+```
+
+application.yml 
+
+* field that u want to reload add in application.yml 
+
+```
+management:
+    endpoints:
+        web:
+            base-path: /actuator
+            exposure:
+                include: ["configprops", "env", "metrics", "prometheus", "health", "info", "threaddump"]
+
+cluster:
+    active: central
+
+```
+
+* use @configurationProperties class and add this field 
+
+
+```
+@Configuration
+@ConfigurationProperties("cluster")
+@Data
+public class Config {
+
+    private String active;
+
+}
+
+```
+
+use end point to check the value of fields 
+
+```
+/actuator/configprops
+
+```
+
+
