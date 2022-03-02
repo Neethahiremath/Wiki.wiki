@@ -33,7 +33,7 @@ refer this https://github.com/Neethahiremath/dynamicpropertyloader for loading t
 
 alternative is using the k8 config in bootstrap.yml 
 
-k8 reload configMap:
+**k8 reload configMap:**
 
 bootstrap.yml
 
