@@ -405,7 +405,23 @@ ex: stock name, Buy/sell, qty, price
 * explain multithreading in java
 
 
+Adobe:
 
+* Given an m x n matrix, 0 for empty, 1 for healthy and 2 for unhealthy 
+unhealthy makes healthy node unhealthy what is the minimum time required to make all people unhealthy. if cant be made return -1.
+
+* Given an m x n grid of characters board and a string word, return true if word exists in the grid.
+
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighbouring. The same letter cell may not be used more than once.
+
+Input: board = [["A","B","C","E"],
+		["S","F","C","S"],
+		["A","D","E","E"]]
+word = "ABCCED"
+Output: true
+
+* design rate limitor
+https://medium.com/geekculture/system-design-basics-rate-limiter-351c09a57d14
 
 
 
