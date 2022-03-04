@@ -425,6 +425,60 @@ https://medium.com/geekculture/system-design-basics-rate-limiter-351c09a57d14
 
 
 
+Quizzes:
 
+
+Q1 -
+/**
+* Given an array , you can choose a set of integers and remove all the occurrences of these integers in the array.
+
+* Return the minimum size of the set so that at least half of the integers of the array are removed.
+
+Example:
+ORIG SIZE -> 10
+Target size -> <= 5
+
+  * Input: arr = [3,3,3,3,5,5,5,2,2,7]
+Arr = [ 7, 2, 2, 5, 5, 5, 3, 3, 3, 3 ]
+
+  * Output: 2
+ 
+Constraints:
+	1 <= arr.length <= 10^5
+	arr.length is even.
+	1 <= arr[i] <= 10^5
+
+**/
+
+
+Q2.
+/**
+We are given an array of integers representing asteroids in a row.
+
+For each asteroid, the absolute value represents its size, and the sign represents its direction (positive meaning right, negative meaning left). Each asteroid moves at the same speed.
+
+Find out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode. If both are the same size, both will explode. Two asteroids moving in the same direction will never meet.
+
+Example:
+  Input: asteroids = [5,10,-15]
+[ 5, 10, -15 ]
+[ 5, -15 ]
+[ -15 ]
+
+[5, -15, 10]
+[ -15, 10 ]
+
+5 < 10 < -15
+
+  Output: [5,10]
+
+
+Constraints:
+	2 <= asteroids.length <= 104
+	-1000 <= asteroids[i] <= 1000
+	asteroids[i] != 0
+**/
+
+* design game management system. users play game and score is showed on dashboard with top 10 users.
 
 
