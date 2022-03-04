@@ -158,3 +158,46 @@ private HikariConfig getHikariConfig() {
 
 ```
 
+
+pageable implementation in spring batch reader function:
+
+
+```
+
+ @Override
+    public List<Entity> read() {
+
+        ZonedDateTime zonedDateTime = ZonedDateTime.now(ZoneOffset.UTC).minusHours(5);
+        LocalDateTime cutOffTime = zonedDateTime.toLocalDateTime().minusHours(cutOffHours);
+        Instant start = Instant.now();
+        List<Entity> entityList = null;
+        List<Entity> entityList = new ArrayList<>();
+        try {
+
+            entityList = repository.
+                    get(cutOffTime, closed, type);
+            Pageable pageable = PageRequest.of(0, 200);
+            Page<Entity> old = repository.
+                    get(cutOffTime, closed, type, pageable);
+
+            while(!old.isEmpty()){
+                pageable = pageable.next();
+               entityList.addAll(old.getContent());
+                old = repository.
+                        get(cutOffTime, closed, type, pageable);
+                return entityList;
+            }
+
+            if(entityList==null || entityList.size()==0)
+                return null;
+
+            log.info("Executed select get statement : {} in {} ms", "Postgres Modify query",
+                    java.time.Duration.between(start, Instant.now()).toMillis());
+        } catch (NoNodeAvailableException | QueryExecutionException ex) {
+            log.error("Failed to execute query during get(): event:{},exception:",
+                    ex);
+        }
+
+```
+
+
