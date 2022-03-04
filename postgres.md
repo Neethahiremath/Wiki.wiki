@@ -200,4 +200,18 @@ pageable implementation in spring batch reader function:
 
 ```
 
+crud repository query to fetch in pagination way:
 
+```
+
+ @Query(value = "SELECT  * FROM table WHERE createdt <= :cutofftime  AND  " +
+            "closed=:closedstatus AND type =:type ",
+            countQuery = "SELECT  count(*) FROM table WHERE createdt <= :cutofftime  AND" +
+                    "  closed=:closedstatus AND type =:type ",nativeQuery = true)
+    @Transactional
+    Page<Entity> get(
+            @Param("cutofftime") LocalDateTime cutofftime,
+            @Param("closedstatus") String closedstatus, @Param("type") int type,Pageable pageable);
+
+
+```
