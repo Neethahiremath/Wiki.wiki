@@ -484,6 +484,3 @@ Constraints:
 **MetaMap:**
 
 
-
-**Quizzes**
-
