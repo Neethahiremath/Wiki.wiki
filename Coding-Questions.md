@@ -1416,8 +1416,6 @@ static class Pair{
 
 ```
 
-Given an m x n matrix, 0 for empty, 1 for healthy and 2 for unhealthy unhealthy makes healthy node unhealthy what is the minimum time required to make all people unhealthy. if cant be made return -1.
-
 Given an m x n grid of characters board and a string word, return true if word exists in the grid.
 
 The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighbouring. The same letter cell may not be used more than once.
@@ -1478,6 +1476,41 @@ public class FindIfWordExistInGivenMatrixOfCharacters {
         }else{
             return false;
         }
+    }
+}
+
+```
+
+
+car pooling https://leetcode.com/problems/car-pooling/
+
+```
+
+public class Carpooling {
+
+    public static void main(String[] args) {
+        int[][] trips = {{2,1,5},{3,3,7}};
+        int capacity = 5;
+
+        int[] line=new int[1001];
+
+        for(int i=0;i<trips.length;i++){
+
+            line[trips[i][1]]+=trips[i][0];
+            line[trips[i][2]]-=trips[i][0];
+        }
+
+        boolean isPossible=true;
+        for(int i=0;i<1001;i++){
+            capacity-=line[i];
+            if(capacity<0){
+                isPossible=false;
+                break;
+            }
+
+        }
+        System.out.println(isPossible);
+
     }
 }
 
