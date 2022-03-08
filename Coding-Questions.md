@@ -1331,3 +1331,158 @@ public class FindLinkedListLoop {
     System.out.print(loop);
   }
 ```
+
+Given an m x n matrix, 0 for empty, 1 for healthy and 2 for unhealthy unhealthy makes healthy node unhealthy what is the minimum time required to make all people unhealthy. if cant be made return -1.
+
+```
+
+static class Pair{
+        int x,y;
+        public Pair(int x,int y){
+            this.x=x;
+            this.y=y;
+        }
+    }
+    private static int timeToConvertToUnhealthyMatrix(int[][] matrix) {
+
+        int time=0,next=0,count=0;
+
+        Queue<Pair> queue=new LinkedList<>();
+
+        for(int i=0;i<matrix.length;i++){
+            for(int j=0;j<matrix[0].length;j++){
+                if(matrix[i][j]==2){
+                    queue.add(new Pair(i,j));
+                    count++;
+                }
+            }
+        }
+
+        while(!queue.isEmpty()){
+            for(int i=0;i<count;i++){
+                Pair pair=queue.poll();
+                int x=pair.x;
+                int y=pair.y;
+
+                if(isValid(x+1,y,matrix) && matrix[x+1][y]==1){
+
+                    matrix[x+1][y]=2;
+                    queue.add(new Pair(x+1,y));
+                    next++;
+                }
+
+                if(isValid(x-1,y,matrix) && matrix[x-1][y]==1){
+
+                    matrix[x-1][y]=2;
+                    queue.add(new Pair(x-1,y));
+                    next++;
+                }
+
+                if(isValid(x,y-1,matrix) && matrix[x][y-1]==1){
+
+                    matrix[x][y-1]=2;
+                    queue.add(new Pair(x,y-1));
+                    next++;
+                }
+
+                if(isValid(x,y+1,matrix) && matrix[x][y+1]==1){
+
+                    matrix[x][y+1]=2;
+                    queue.add(new Pair(x,y+1));
+                    next++;
+                }
+            }
+                if(next==0 )
+                    break;
+                count=next;
+                next=0;
+
+                time++;
+
+        }
+
+        for(int i=0;i<matrix.length;i++){
+            for(int j=0;j<matrix[i].length;j++){
+                if(matrix[i][j]==1)
+                    return -1;
+            }
+        }
+        return time;
+    }
+
+    private static boolean isValid(int x, int y, int[][] matrix) {
+
+        if(x<0 || y<0 || x>=matrix.length|| y>=matrix[0].length|| matrix[x][y]==0)
+            return false;
+
+        return true;
+    }
+
+```
+
+Given an m x n matrix, 0 for empty, 1 for healthy and 2 for unhealthy unhealthy makes healthy node unhealthy what is the minimum time required to make all people unhealthy. if cant be made return -1.
+
+Given an m x n grid of characters board and a string word, return true if word exists in the grid.
+
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighbouring. The same letter cell may not be used more than once.
+
+Input: board = [["A","B","C","E"], ["S","F","C","S"], ["A","D","E","E"]] word = "ABCCED" Output: true
+
+
+```
+
+public class FindIfWordExistInGivenMatrixOfCharacters {
+
+    public static void main(String[] args) {
+        String[][] board={{
+                "A","B","C","E"
+        },{"S","F","C","S"},{"A","D","E","E"}};
+
+        String word="ABCCED";
+
+        System.out.println(isWordPresent(board,word));
+    }
+
+    private static boolean isWordPresent(String[][] board, String word) {
+
+        boolean isPresent=false;
+        boolean[][] visited=new boolean[board.length][board[0].length];
+        for(int i=0;i<board.length;i++){
+            for(int j=0;j<board[i].length;j++){
+                if(board[i][j].equals(word.substring(0,1))){
+                    isPresent=isGivenWord(board,word,visited,i,j,0);
+                    if(!isPresent)
+                        visited=new boolean[board.length][board[0].length];
+                    else
+                        return isPresent;
+                }
+            }
+        }
+
+        return isPresent;
+    }
+
+    private static boolean isGivenWord(String[][] board, String word,boolean[][] visited,int i,int j,int index) {
+        if(index==word.length())
+            return true;
+
+        if(i<0||i>board.length-1|| j<0||j>board[i].length-1|| visited[i][j])
+            return false;
+
+        if(board[i][j].equals(word.substring(index,index+1))) {
+            visited[i][j]=true;
+            boolean found = isGivenWord(board, word, visited, i + 1, j, index + 1)|
+                    isGivenWord(board, word, visited, i - 1, j, index + 1) |
+                    isGivenWord(board, word, visited, i, j - 1, index + 1)|
+                    isGivenWord(board, word, visited, i, j + 1, index + 1);
+
+            visited[i][j] = false;
+            return found;
+
+        }else{
+            return false;
+        }
+    }
+}
+
+```
