@@ -334,9 +334,6 @@ void rightView(Node root)
 
 
 top view of binary search 
-
-```
-
 https://www.techiedelight.com/print-top-view-binary-tree/
 
 
@@ -398,7 +395,6 @@ class BinaryTree {
         }
     }
  
-
 
 ```
 
