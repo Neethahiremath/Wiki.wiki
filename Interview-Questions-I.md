@@ -328,8 +328,6 @@ American Express:
 
 ```
 ```
-
-
 FreshWorks:
 
 * what is rate limit and wt status code sent for this - 429
