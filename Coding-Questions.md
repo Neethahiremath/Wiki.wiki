@@ -1515,3 +1515,233 @@ public class Carpooling {
 }
 
 ```
+
+generate permutations for a given string 
+
+```
+public static void main(String[] args) {
+
+
+
+    permute("ABC","");
+}
+
+static void permute(String input,String answer){
+
+    if(input.length()==0){
+
+        System.out.println(answer+" ");
+        return;
+    }
+
+    for(int i=0;i<input.length();i++){
+        char ch=input.charAt(i);
+        String leftSubStr=input.substring(0,i);
+        String rightSubStr=input.substring(i+1);
+        String rest=leftSubStr+rightSubStr;
+        permute(rest,answer+ch);
+    }
+
+}
+
+```
+
+check if list is palindrome 
+
+```
+
+static Node slow,fast,secondHalf;
+
+static boolean isPalindromeCheckUsingReversingHalfList(){
+    slow=head;
+    fast=head;
+    Node prevSlow=head;
+    Node midNode=null;
+    boolean res=true;
+
+    if(head!=null && head.next!=null){
+
+        while(fast!=null && fast.next!=null){
+            prevSlow=slow;
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+
+        if(fast!=null){
+            midNode=slow;
+            slow=slow.next;
+        }
+
+        secondHalf=slow;
+        prevSlow.next=null;
+        reverse();
+
+        res=compareLists(head,secondHalf);
+        reverse();
+
+        if(midNode!=null){
+
+            prevSlow.next=midNode;
+            midNode.next=secondHalf;
+        }else{
+            prevSlow.next=secondHalf;
+
+        }
+    }
+    return res;
+
+
+}
+
+static void reverse(){
+    Node prev=null;
+    Node current=secondHalf;
+    Node next;
+
+    while(current!=null){
+        next=current.next;
+        current.next=prev;
+        prev=current;
+        current=next;
+
+
+    }
+
+    secondHalf=prev;
+}
+
+
+static boolean compareLists(Node head1,Node head2){
+
+    Node temp1=head1;
+    Node temp2=head2;
+
+    while(temp1!=null && temp2!=null){
+        if(temp1.data==temp2.data){
+            temp1=temp1.next;
+            temp2=temp2.next;
+        }else return false;
+
+
+    }
+
+    if(temp1==null && temp2==null){
+        return true;
+    }
+    return false;
+}
+
+```
+isMirror image tree
+
+```
+
+static boolean isMirror(Node root){
+
+    if(root==null)
+        return true;
+    return isMirror(root.left,root.right);
+}
+static boolean isMirror(Node left,Node right ){
+
+    if(left==null && right==null){
+        return true;
+    }
+
+    if(left==null || right==null)
+        return false;
+
+
+    return (left.data==right.data) &&
+            isMirror(left.left,right.right) &&
+            isMirror(left.right,right.left);
+}
+
+```
+
+
+same tree 
+
+```
+
+static boolean sameTree(Node root,Node root1){
+
+    if(root==null && root1==null){
+        return true;
+    }
+
+    if((root==null && root1!=null)
+     || (root!=null && root1==null)
+    || (root.data!=root1.data)){
+        return false;
+    }
+
+    return sameTree(root.left,root1.left) && sameTree(root.right,root1.right);
+
+}
+
+```
+
+left view of tree recursion 
+
+```
+
+static void leftView(Node root,int level){
+
+    if(root==null){
+        return;
+    }
+
+    if(maxLevel<level) {
+        maxLevel++;
+        System.out.print(root.data + " ");
+    }
+
+    leftView(root.left,level+1);
+    leftView(root.right,level+1);
+
+}
+
+```
+
+common prefix:
+
+```
+
+public class CommonPrefix {
+    public static void main(String... args){
+        String[] strs = {"flower","flow"};//,"aflight"};
+        System.out.println(commonPrefix(strs));
+
+    }
+    public static String commonPrefix(String[] strs){
+        TreeMap<Integer,Character> lookup=new TreeMap<>();
+//     {"flower","flow","flight"}
+        int commonPrefixLen=Integer.MAX_VALUE;
+        
+        for(int j=0;j< strs.length;j++){//String str:strs){
+            int samePrefix=-1;
+            char[] strchar=strs[j].toCharArray();
+            for(int i=0;i<strchar.length;i++){
+                if(lookup.containsKey(i)){
+                    if(lookup.get(i)==strchar[i]){
+                        samePrefix=i;
+                    }else{
+                        break;
+                    }
+                }else{
+                    lookup.put(i,strchar[i]);
+                }
+            }
+            if(j!=0)
+                commonPrefixLen=Integer.min(commonPrefixLen,samePrefix);
+        }
+        if(commonPrefixLen==-1){
+            return "";
+        }else{
+            return strs[0].substring(0,commonPrefixLen+1);
+        }
+    }
+}
+
+```
