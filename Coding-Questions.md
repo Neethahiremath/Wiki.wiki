@@ -1745,3 +1745,182 @@ public class CommonPrefix {
 }
 
 ```
+
+longest consecutive numbers
+
+```
+
+Set<Integer> S= IntStream.of(arr).boxed().collect(Collectors.toSet());
+
+    System.out.println(S);
+
+    int maxLen = 0;
+
+    for(int e:arr){
+        if(!S.contains(e-1)){
+            int len=1;
+
+            while(S.contains(e+len)){
+                len++;
+            }
+
+            maxLen=Integer.max(len,maxLen);
+        }
+    }
+    return maxLen;
+}
+
+```
+longest sub array with equal no of 1s and 0s
+
+```
+
+class LargestSubArray1 {
+ 
+    // Returns largest subarray with
+    // equal number of 0s and 1s
+ 
+    int maxLen(int arr[], int n)
+    {
+        // Creates an empty hashMap hM
+ 
+        HashMap<Integer, Integer> hM
+            = new HashMap<Integer, Integer>();
+ 
+        // Initialize sum of elements
+        int sum = 0;
+ 
+        // Initialize result
+        int max_len = 0;
+        int ending_index = -1;
+        int start_index = 0;
+ 
+        for (int i = 0; i < n; i++) {
+            arr[i] = (arr[i] == 0) ? -1 : 1;
+        }
+ 
+        // Traverse through the given array
+ 
+        for (int i = 0; i < n; i++) {
+            // Add current element to sum
+ 
+            sum += arr[i];
+ 
+            // To handle sum=0 at last index
+ 
+            if (sum == 0) {
+                max_len = i + 1;
+                ending_index = i;
+            }
+ 
+            // If this sum is seen before,
+            // then update max_len if required
+            if (hM.containsKey(sum)) {
+                if (max_len < i - hM.get(sum)) {
+                    max_len = i - hM.get(sum);
+                    ending_index = i;
+                }
+            }
+            else // Else put this sum in hash table
+                hM.put(sum, i);
+        }
+ 
+        for (int i = 0; i < n; i++) {
+            arr[i] = (arr[i] == -1) ? 0 : 1;
+        }
+ 
+        int end = ending_index - max_len + 1;
+        System.out.println(end + " to " + ending_index);
+ 
+        return max_len;
+    }
+ 
+    /* Driver program to test the above functions */
+    public static void main(String[] args)
+    {
+        LargestSubArray1 sub = new LargestSubArray1();
+        int arr[] = { 1, 0, 0, 1, 0, 1, 1 };
+        int n = arr.length;
+ 
+        sub.maxLen(arr, n);
+    }
+}
+
+```
+
+minimum no of jumps to reach end of the array
+
+```
+
+private static int minJumps(int[] arr, int n)
+    {
+        // jumps[n-1] will hold the
+        int jumps[] = new int[n];
+        // result
+        int i, j;
+ 
+        // if first element is 0,
+        if (n == 0 || arr[0] == 0)
+            return Integer.MAX_VALUE;
+        // end cannot be reached
+ 
+        jumps[0] = 0;
+ 
+        // Find the minimum number of jumps to reach arr[i]
+        // from arr[0], and assign this value to jumps[i]
+        for (i = 1; i < n; i++) {
+            jumps[i] = Integer.MAX_VALUE;
+            for (j = 0; j < i; j++) {
+                if (i <= j + arr[j]
+                    && jumps[j]
+                           != Integer.MAX_VALUE) {
+                    jumps[i] = Math.min(jumps[i], jumps[j] + 1);
+                    break;
+                }
+            }
+        }
+        return jumps[n - 1];
+    }
+
+```
+
+longest sub array with given sum k 
+
+```
+
+static int lenOfLongSubarr(int[] arr, int n, int k)
+      {
+             // HashMap to store (sum, index) tuples
+             HashMap<Integer, Integer> map = new HashMap<>();
+             int sum = 0, maxLen = 0;
+ 
+             // traverse the given array
+             for (int i = 0; i < n; i++) {
+                 
+                  // accumulate sum
+                  sum += arr[i];
+                 
+                  // when subarray starts from index '0'
+                  if (sum == k)
+                      maxLen = i + 1;
+ 
+                  // make an entry for 'sum' if it is
+                  // not present in 'map'
+                  if (!map.containsKey(sum)) {
+                      map.put(sum, i);
+                  }
+ 
+                  // check if 'sum-k' is present in 'map'
+                  // or not
+                  if (map.containsKey(sum - k)) {
+                       
+                      // update maxLength
+                      if (maxLen < (i - map.get(sum - k)))
+                          maxLen = i - map.get(sum - k);
+                  }
+             }
+              
+             return maxLen;            
+      }
+ 
+```
