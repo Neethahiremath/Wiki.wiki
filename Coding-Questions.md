@@ -1924,3 +1924,79 @@ static int lenOfLongSubarr(int[] arr, int n, int k)
       }
  
 ```
+
+Next greater number
+https://www.geeksforgeeks.org/find-next-greater-number-set-digits/
+
+```
+
+public static void main(String[] args) {
+    String word="";
+    System.out.println(findNextWord(word.toCharArray(),word.length()));
+}
+
+private static String findNextWord(char[] arr,int n){
+
+    int i;
+    for(i=n-1;i>0;i--){
+        if(arr[i]>arr[i-1]){
+            break;
+        }
+    }
+    if(i<=0){
+        return "No Answer";
+    }else{
+        char x=arr[i-1];
+        int min=i;
+
+        for(int j=i+1;j<n;j++){
+            if(arr[j]>x && arr[j]<arr[min]){
+                min=j;
+            }
+        }
+        char ch=arr[i-1];
+        arr[i-1]=arr[min];
+        arr[min]=ch;
+
+        Arrays.sort(arr,i,n);
+        String nextString=new String(arr);
+        return nextString;
+
+    }
+}
+
+```
+
+Mountain Array 
+
+```
+
+public class HillInArray {
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4,  1};
+
+        int i=0;
+        while(i<arr.length-1 && arr[i]<arr[i+1]){
+            i++;
+        }
+
+        int j=arr.length-1;
+
+        while(j>0 && arr[j]<arr[j-1]){
+            j--;
+        }
+
+        if(i==j){
+            System.out.println(true);
+        } else {
+            System.out.println(false);
+        }
+
+    }
+}
+
+```
+
+
+
