@@ -479,6 +479,45 @@ Constraints:
 
 * design game management system. users play game and score is showed on dashboard with top 10 users.
 
+* design low level for below
+
+* Question: simple MCQ questions with 4 options and 1 correct
+* Quiz: consists of a set of questions
+* Game: started from a quiz and played by players using a pin code.
+
+Flows:
+* Creating and updating Quizzes
+* User should be able to create a new quiz
+* They should be able to add questions to quiz 
+* They should be able to remove questions from quiz
+* They should be able to update any questions in that quiz
+* User should be able to order the questions in the quiz
+Creating a game from Quiz
+User should be able to either use the newly created quiz or search for any quiz (created by anyone) and start a game with that quiz
+On creation, the game should have a unique pin that can be shared with players
+Pin codes needs to be 6 digits strings
+1 day max limit
+Playing the game
+Players should be able to enter the unique pin of game and join the game
+On joining, they should be served with a set of questions (from the quiz the game is using)
+Players should answer these questions one by one, upon answering they are rewarded 1000 points if the response was correct, and 0 if incorrect
+These responses should be recorded for displaying to the teacher
+Displaying report
+A teacher should be able to view the report of a game running or completed
+The report should display
+Every players total score(dsc order)
+Which player got which question correct and incorrect
+Teacher can choose to just stop the game
+
+Note:
+* There should be no restriction on how many games are running from a single quiz
+* There should be no restriction on the creator of quiz, they should be allowed to edit / update the quiz whenever they want, even if there are games running that are using that quiz
+
+
+* Quizzes created everyday: 50K (10 questions on avg / quiz, 500 max)
+* Games created everyday: 200K (12 players on avg, 120 answers on avg / game, 500 players max)
+
+
 **MetaMap:**
 
 StockX:
