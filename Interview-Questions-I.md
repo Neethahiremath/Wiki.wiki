@@ -526,6 +526,10 @@ Implement LRU cache and basic cache:
 
 https://medium.com/algorithm-and-datastructure/lfu-cache-in-o-1-in-java-4bac0892bdb3
 
+design:
+At StockX, we have a catalog of products. On any of these products, you can place a bid (which indicates that you’re willing to buy at a certain price) or an ask (which indicates that you’re willing to sell at a certain price). Let’s imagine that we somehow didn’t have the endpoint that allows you to place bids. I’d like you to design that for me
+
+
 
 
 
