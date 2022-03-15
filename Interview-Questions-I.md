@@ -604,4 +604,23 @@ rate limiter system design
 
 https://www.youtube.com/watch?v=i-hWLw5hsHo
 
+vimeo:
+
+Find next greater number with same set of digits
+
+Input => n = “218765”
+Output => “251678”
+
+
+2 identical wires
+They take an hour to burn
+1 - 0.5 + 0.5
+
+Measure 45 mins with just these wires and matches
+Burn from both ends wire 1  => 30 mins 
+Burn wire 2 burning  => burn another end of wire 2 => 15 mins 
+
+Reverse a linked list
+
+
 
