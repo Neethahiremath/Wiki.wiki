@@ -112,6 +112,12 @@ oracle:
 * sliding window of k find the max element 
 https://www.geeksforgeeks.org/sliding-window-maximum-maximum-of-all-subarrays-of-size-k/
 * design Notification service 
+* how u jvm implements synchronised
+* how many jvms will be running if u run 2 instance of project
+* what will happen when same jar is deployed in different servers, will hashing algo be same used by jvm for hashmap
+* what happens when project runs
+
+
 
 growOrange:
 
