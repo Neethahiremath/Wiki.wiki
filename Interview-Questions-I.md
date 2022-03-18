@@ -383,6 +383,14 @@ SAP:
 * design patterns used in application
 * why SAP labs
 * what module did u design and implemented urself
+* what is threadLocal
+* write a code to demo thread deadline and how you stop thread deadlock
+* what is the CICD process used in project
+* what is idempotent and non Idempotent apis
+* how to make post method idempotent
+* how good are you in multithreading, Executive services 
+* kafka purpose
+* what is caching and its uses 
 
 
 MakeMyTrip
