@@ -998,3 +998,10 @@ ELK works:
 apache lucene is full text matching.ELK created on top of it.fluent is installed on servers and configure to keeps polling the log file (it maintains the offset to store till where it is read) 
 data is sent to ELK. each project it creates index which is used in kibana to see data, alerts etc..
 logs are maintained 7 days
+
+
+sql queries:
+
+https://www.edureka.co/blog/interview-questions/sql-query-interview-questions
+
+
