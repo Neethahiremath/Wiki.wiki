@@ -650,4 +650,17 @@ Burn wire 2 burning  => burn another end of wire 2 => 15 mins
 Reverse a linked list
 
 
+Cargil:
+
+* write a sql query to get 3rd largest salary
+* get the first occurrence of repeating character using streams
+* what happens when spring application starts
+* what happens in bean container 
+* what are the new features of java8
+* what is diff between pemGen and metaspace
+* why cassandra is used 
+* write a code to convert string to integer
+
+
+
 
