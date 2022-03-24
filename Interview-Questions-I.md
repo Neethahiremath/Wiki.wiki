@@ -660,6 +660,7 @@ Cargil:
 * what is diff between pemGen and metaspace
 * why cassandra is used 
 * write a code to convert string to integer
+* what is dependency injection and how spring manage the same
 
 
 
