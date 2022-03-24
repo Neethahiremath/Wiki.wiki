@@ -116,7 +116,20 @@ https://www.geeksforgeeks.org/sliding-window-maximum-maximum-of-all-subarrays-of
 * how many jvms will be running if u run 2 instance of project
 * what will happen when same jar is deployed in different servers, will hashing algo be same used by jvm for hashmap
 * what happens when project runs
+* list of strings, find the count of anagram pairs
+* what is diff between abstract and interface
+* what is diff between overloading and overriding
+* can we overload the static methods
+* can you override the static methods 
+* can we overload the main method? yes but JVM calls the original method only
+* what is binary tree and construct the binary tree with given in order and postorder traversal
+* why multiple inheritance is not allowed in java
+* types of set and what is set data structure
 
+Inorder - 4, 2, 1, 7, 5, 8, 3, 6
+Postoder - 4, 2, 7, 8, 5, 6, 3, 1
+
+* PermGen and metaspace difference
 
 
 growOrange:
