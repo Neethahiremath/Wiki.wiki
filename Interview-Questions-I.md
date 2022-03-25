@@ -654,6 +654,9 @@ Cargil:
 
 * write a sql query to get 3rd largest salary
 * get the first occurrence of repeating character using streams
+
+https://javahungry.blogspot.com/2020/05/java-8-coding-and-programming-interview-questions.html
+
 * what happens when spring application starts
 * what happens in bean container 
 * what are the new features of java8
