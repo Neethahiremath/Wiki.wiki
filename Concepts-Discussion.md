@@ -628,6 +628,7 @@ types of spring scopes
 
 **Kafka:**
 https://www.youtube.com/watch?v=dq-ZACSt_gA
+https://www.youtube.com/watch?v=udnX21__SuU
 
 https://www.youtube.com/watch?v=kDx8hZhvCQ0
 
