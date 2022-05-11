@@ -627,6 +627,7 @@ https://reflectoring.io/spring-bean-lifecycle/
 types of spring scopes
 
 **Kafka:**
+https://www.youtube.com/watch?v=dq-ZACSt_gA
 
 https://www.youtube.com/watch?v=kDx8hZhvCQ0
 
