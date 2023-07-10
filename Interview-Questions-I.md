@@ -291,6 +291,7 @@ Helofiy:
 
 VMWare:
 * find the smallest missing integer and also duplicate number without extra space.
+https://www.youtube.com/watch?v=s_nYIsbPqqQ
 * sol: to find the duplicate number in an array, take the number and in its index, make the number negative and when you find the number already negative, than it means that the number is already available.
 
 * for smallest missing no : n*/n+1/2 is total natural number sum.find the missing by subtracting the total sum of from given integer array.
